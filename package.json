@@ -1,0 +1,31 @@
+{
+  "name": "qnsoft-frontend-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@pinia/nuxt": "^1.0.3",
+    "clsx": "^2.1.1",
+    "lucide-vue-next": "^0.475.0",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.0",
+    "swiper": "^14.2.0",
+    "tailwind-merge": "^3.0.1",
+    "vue": "^3.5.45",
+    "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}
