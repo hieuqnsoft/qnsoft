@@ -65,8 +65,8 @@ export default defineEventHandler(async (event) => {
 
   // Fetch dynamic posts & projects from WordPress REST API (graceful fallback if unavailable)
   const [postsRes, projectsRes] = await Promise.allSettled([
-    $fetch<any>(`${apiBase}/wp-json/qnsoft/v1/posts?per_page=100`, { timeout: 4000 }),
-    $fetch<any>(`${apiBase}/wp-json/qnsoft/v1/projects?per_page=100`, { timeout: 4000 }),
+    $fetch<any>(`${apiBase}/wp-json/wp/v2/posts?per_page=100`, { timeout: 4000 }),
+    $fetch<any>(`${apiBase}/wp-json/wp/v2/projects?per_page=100`, { timeout: 4000 }),
   ])
 
   if (postsRes.status === 'fulfilled') {
