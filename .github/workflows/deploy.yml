@@ -1,4 +1,4 @@
-name: Build & Deploy QNSOFT Frontend (Nuxt Static)
+name: Build & Push Static Branch (Git + Cron Deploy)
 
 on:
   push:
@@ -8,16 +8,19 @@ on:
   repository_dispatch:
     types: [wp-content-updated]
 
+permissions:
+  contents: write
+
 concurrency:
   group: deploy-frontend-web
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build-and-publish-branch:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout main branch
         uses: actions/checkout@v4
 
       - name: Setup Node.js 22
@@ -37,20 +40,12 @@ jobs:
           INET_API_KEY: ${{ secrets.INET_API_KEY }}
         run: npm run generate
 
-      - name: Deploy static output to Hosting via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Push static build to deploy branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: .output/public/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || '/public_html/' }}
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            **/.well-known/**
-            **/cgi-bin/**
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: .output/public
+          force_orphan: true
+          enable_jekyll: false
+          commit_message: "deploy: build static site from ${{ github.sha }}"
