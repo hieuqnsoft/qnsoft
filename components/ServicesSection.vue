@@ -1,9 +1,23 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { ServiceItem } from '~/types/api'
 
-defineProps<{
+const props = defineProps<{
   services?: ServiceItem[]
+  fields?: Record<string, any> | null
 }>()
+
+const ecosystemEyebrow = computed(() => props.fields?.ecosystem_eyebrow || 'Hệ sinh thái công nghệ')
+const ecosystemTitle = computed(
+  () => props.fields?.ecosystem_title || 'Kiến tạo hệ sinh thái số toàn diện cho doanh nghiệp.'
+)
+const directoryEyebrow = computed(() => props.fields?.directory_eyebrow || 'Danh mục chuyên trang')
+const directoryTitle = computed(() => props.fields?.directory_title || 'Tìm hiểu dịch vụ tại QNSOFT.')
+const directorySubtitle = computed(
+  () =>
+    props.fields?.directory_subtitle ||
+    'Lựa chọn đúng giải pháp phù hợp với mục tiêu phát triển và giai đoạn chuyển đổi số của doanh nghiệp bạn.'
+)
 
 const directoryItems = [
   {
@@ -46,10 +60,8 @@ const directoryItems = [
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end lg:mb-12">
           <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Hệ sinh thái công nghệ</p>
-            <h2 id="ecosystem-heading" class="mt-2.5 text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold leading-tight tracking-[-0.025em] text-ink">
-              Kiến tạo hệ sinh thái số toàn diện cho doanh nghiệp.
-            </h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(ecosystemEyebrow)" />
+            <h2 id="ecosystem-heading" class="mt-2.5 text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold leading-tight tracking-[-0.025em] text-ink" v-html="toInlineHtml(ecosystemTitle)" />
           </div>
           <NuxtLink to="/dich-vu" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline">
             <span>Khám phá toàn bộ dịch vụ</span>
@@ -220,13 +232,9 @@ const directoryItems = [
     <section class="qn-directory-bg border-y border-border py-16 sm:py-20" aria-labelledby="directory-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Danh mục chuyên trang</p>
-          <h2 id="directory-heading" class="mt-2.5 text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold tracking-[-0.025em] text-ink">
-            Tìm hiểu dịch vụ tại QNSOFT.
-          </h2>
-          <p class="mt-3 text-base text-ink-muted">
-            Lựa chọn đúng giải pháp phù hợp với mục tiêu phát triển và giai đoạn chuyển đổi số của doanh nghiệp bạn.
-          </p>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(directoryEyebrow)" />
+          <h2 id="directory-heading" class="mt-2.5 text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold tracking-[-0.025em] text-ink" v-html="toInlineHtml(directoryTitle)" />
+          <p class="mt-3 text-base text-ink-muted" v-html="toInlineHtml(directorySubtitle)" />
         </div>
 
         <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
