@@ -234,7 +234,6 @@ const serviceCards = computed<UnifiedServiceCard[]>(() => {
       <!-- Compact Local SEO & Quick Consultation Strip -->
       <div class="mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-white/80 p-3.5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-semibold uppercase tracking-wider text-ink-muted">Chuyên trang khu vực:</span>
           <NuxtLink
             to="/thiet-ke-website-quy-nhon"
             class="inline-flex items-center gap-1 rounded-full border border-brand-deep/30 bg-brand-soft/70 px-3 py-1 font-semibold text-brand-deep transition-colors hover:bg-brand-deep hover:text-white"
