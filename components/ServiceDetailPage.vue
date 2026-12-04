@@ -284,7 +284,7 @@ useFaqSchema(() => faqs.value)
           </div>
           <NuxtLink to="/du-an" class="text-sm font-semibold text-brand-deep hover:underline">Xem toàn bộ 300+ dự án &rarr;</NuxtLink>
         </div>
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3 qn-mobile-snap">
           <article
             v-for="prj in relatedProjects"
             :key="prj.slug"

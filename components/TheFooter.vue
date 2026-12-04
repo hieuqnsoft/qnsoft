@@ -12,36 +12,36 @@ const address = computed(() => store.config?.contact?.address || '182 Hai Bà Tr
 <template>
   <footer class="qn-footer-bg text-white no-print">
     <div class="qn-footer-ribbon" aria-hidden="true" />
-    <div class="relative z-10 mx-auto max-w-[1280px] px-4 pt-14 pb-10 sm:px-6 lg:px-8">
+    <div class="relative z-10 mx-auto max-w-[1280px] px-4 pt-10 pb-24 sm:px-6 sm:pt-14 md:pb-10 lg:px-8">
       <!-- Top CTA Band inside corporate footer -->
-      <div class="mb-12 flex flex-col justify-between gap-6 rounded-2xl border border-footer-border bg-footer-surface p-6 backdrop-blur-md sm:p-8 lg:flex-row lg:items-center">
+      <div class="mb-8 sm:mb-12 flex flex-col justify-between gap-5 sm:gap-6 rounded-2xl border border-footer-border bg-footer-surface p-5 backdrop-blur-md sm:p-8 lg:flex-row lg:items-center">
         <div class="max-w-xl">
           <p class="tabular-nums text-xs font-medium uppercase tracking-widest text-brand">Bắt đầu dự án cùng QNSOFT</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white">
+          <h2 class="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-white">
             Sẵn sàng nâng cấp hiện diện số cho doanh nghiệp của bạn?
           </h2>
         </div>
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
           <button
             type="button"
-            class="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-6 text-sm font-bold text-ink transition-colors hover:bg-white cursor-pointer"
+            class="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-4 sm:px-6 text-xs sm:text-sm font-bold text-ink transition-colors hover:bg-white cursor-pointer"
             @click="store.openLeadModal('Tư vấn giải pháp tổng thể')"
           >
-            Đăng ký tư vấn ngay
+            Đăng ký tư vấn
           </button>
           <NuxtLink
             to="/lien-he"
-            class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5"
+            class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 sm:px-6 text-xs sm:text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5"
           >
             Trang liên hệ
           </NuxtLink>
         </div>
       </div>
 
-      <!-- 4-column Corporate Sitemap -->
-      <div class="grid grid-cols-1 gap-10 border-b border-footer-border pb-12 md:grid-cols-2 lg:grid-cols-12">
+      <!-- 4-column Corporate Sitemap (2-col compact links on mobile) -->
+      <div class="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-footer-border pb-10 sm:gap-10 sm:pb-12 lg:grid-cols-12">
         <!-- Brand & Legal info -->
-        <div class="lg:col-span-4">
+        <div class="col-span-2 lg:col-span-4">
           <NuxtLink to="/" class="inline-block" aria-label="QNSOFT — Trang chủ">
             <img
               src="/assets/logo-qnsoft-white.svg"
@@ -111,7 +111,7 @@ const address = computed(() => store.config?.contact?.address || '182 Hai Bà Tr
         </div>
 
         <!-- Column 4: Chính sách & Hỗ trợ -->
-        <div class="lg:col-span-3">
+        <div class="col-span-2 lg:col-span-3">
           <h3 class="text-sm font-bold uppercase tracking-wider text-white">Hỗ trợ &amp; Chính sách</h3>
           <ul class="mt-4 space-y-2.5 text-sm text-white/70">
             <li><NuxtLink to="/chinh-sach/quy-trinh-trien-khai" class="hover:text-brand transition-colors">Quy trình thiết kế &amp; bàn giao</NuxtLink></li>

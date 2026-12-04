@@ -152,7 +152,7 @@ useBreadcrumbSchema([
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <h2 id="pricing-tiers-heading" class="sr-only">Các gói thiết kế website QNSOFT</h2>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch qn-mobile-snap">
           <article
             v-for="(plan, idx) in plans"
             :key="idx"

@@ -137,14 +137,14 @@ useFaqSchema(() => allFaqs.value)
     <ProjectsSection :projects="projects || []" />
 
     <!-- SECTION 5: COMPANY CREDIBILITY & VERIFIED MILESTONES -->
-    <section class="qn-journey-bg border-y border-border py-16 sm:py-20" aria-labelledby="journey-heading">
+    <section class="qn-journey-bg border-y border-border py-12 sm:py-20" aria-labelledby="journey-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12">
           <div class="lg:col-span-5">
             <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(journeyEyebrow)" />
-            <h2 id="journey-heading" class="mt-2.5 text-[clamp(1.75rem,2.7vw,2.35rem)] font-bold leading-snug tracking-[-0.025em] text-ink" v-html="toInlineHtml(journeyTitle)" />
-            <p class="mt-4 text-base leading-relaxed text-ink-muted" v-html="toInlineHtml(journeyDesc)" />
-            <div class="mt-6 flex flex-wrap items-center gap-5">
+            <h2 id="journey-heading" class="mt-2 text-[1.5rem] sm:text-[clamp(1.75rem,2.7vw,2.35rem)] font-bold leading-snug tracking-[-0.025em] text-ink" v-html="toInlineHtml(journeyTitle)" />
+            <p class="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-ink-muted" v-html="toInlineHtml(journeyDesc)" />
+            <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-5">
               <NuxtLink to="/ho-so-nang-luc" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-deep hover:underline">
                 <span>Xem Hồ sơ năng lực Online</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -155,16 +155,16 @@ useFaqSchema(() => allFaqs.value)
             </div>
           </div>
 
-          <dl class="grid grid-cols-2 gap-4 lg:col-span-7">
+          <dl class="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
             <div
               v-for="(stat, idx) in journeyStats"
               :key="idx"
-              class="qn-glass-card rounded-2xl border border-white/90 p-6"
+              class="qn-glass-card rounded-2xl border border-white/90 p-4 sm:p-6"
             >
-              <dt class="text-sm text-ink-muted" v-html="toInlineHtml(stat.label)" />
+              <dt class="text-xs sm:text-sm text-ink-muted leading-snug" v-html="toInlineHtml(stat.label)" />
               <dd
-                class="mt-2 font-extrabold tracking-tight text-ink"
-                :class="stat.suffix ? 'tabular-nums text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'"
+                class="mt-1.5 sm:mt-2 font-extrabold tracking-tight text-ink"
+                :class="stat.suffix ? 'tabular-nums text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'"
               >
                 {{ stat.value }}<span v-if="stat.suffix" class="text-brand-deep">{{ stat.suffix }}</span>
               </dd>
@@ -175,36 +175,36 @@ useFaqSchema(() => allFaqs.value)
     </section>
 
     <!-- SECTION 6: PRICING POINTER STRIP -->
-    <section class="qn-reviews-bg py-12 sm:py-16" aria-labelledby="pricing-overview-heading">
+    <section class="qn-reviews-bg py-10 sm:py-16" aria-labelledby="pricing-overview-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div class="qn-pricing-bar rounded-[1.5rem] border border-brand-deep/15 p-6 sm:p-8">
-          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div class="qn-pricing-bar rounded-[1.5rem] border border-brand-deep/15 p-5 sm:p-8">
+          <div class="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-center">
             <div>
               <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(pricingEyebrow)" />
-              <h2 id="pricing-overview-heading" class="mt-1.5 text-xl font-bold text-ink sm:text-2xl" v-html="toInlineHtml(pricingTitle)" />
+              <h2 id="pricing-overview-heading" class="mt-1.5 text-lg font-bold text-ink sm:text-2xl" v-html="toInlineHtml(pricingTitle)" />
             </div>
-            <div class="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
+            <div class="grid shrink-0 grid-cols-3 gap-2 sm:gap-3 lg:gap-4">
               <div
                 v-for="(pkg, idx) in pricingPackages"
                 :key="idx"
-                class="rounded-xl px-4 py-3 backdrop-blur-sm"
+                class="rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3 text-center sm:text-left backdrop-blur-sm"
                 :class="pkg.is_featured
                   ? 'border border-brand-deep/40 bg-white/95'
                   : 'border border-white/90 bg-white/85'"
               >
                 <p
-                  class="text-xs whitespace-nowrap"
+                  class="text-[11px] sm:text-xs truncate sm:whitespace-nowrap"
                   :class="pkg.is_featured ? 'text-brand-deep font-medium' : 'text-ink-muted'"
                   v-html="toInlineHtml(pkg.name)"
                 />
-                <p class="mt-0.5 tabular-nums text-base font-bold text-ink whitespace-nowrap">
+                <p class="mt-0.5 tabular-nums text-xs sm:text-base font-bold text-ink whitespace-nowrap">
                   {{ pkg.price }}
                 </p>
               </div>
             </div>
             <NuxtLink
               to="/bang-gia"
-              class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
+              class="inline-flex min-h-11 w-full lg:w-auto shrink-0 items-center justify-center rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
             >
               Xem bảng giá chi tiết &rarr;
             </NuxtLink>
@@ -217,20 +217,20 @@ useFaqSchema(() => allFaqs.value)
     <BlogSection :posts="posts || []" />
 
     <!-- SECTION 8: 2-COLUMN FAQ ACCORDION -->
-    <section class="border-t border-border py-16 sm:py-20" aria-labelledby="faq-heading">
+    <section class="border-t border-border py-12 sm:py-20" aria-labelledby="faq-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="mb-6 sm:mb-8 flex flex-col justify-between gap-3 sm:gap-4 sm:flex-row sm:items-end">
           <div>
             <p class="tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(faqEyebrow)" />
-            <h2 id="faq-heading" class="mt-2 text-[clamp(1.65rem,2.4vw,2.25rem)] font-bold tracking-[-0.025em] text-ink" v-html="toInlineHtml(faqTitle)" />
+            <h2 id="faq-heading" class="mt-2 text-[1.5rem] sm:text-[clamp(1.65rem,2.4vw,2.25rem)] font-bold tracking-[-0.025em] text-ink" v-html="toInlineHtml(faqTitle)" />
           </div>
-          <NuxtLink to="/lien-he" class="text-sm font-semibold text-brand-deep hover:underline">
+          <NuxtLink to="/lien-he" class="text-xs sm:text-sm font-semibold text-brand-deep hover:underline">
             Cần tư vấn chuyên sâu? Liên hệ ngay &rarr;
           </NuxtLink>
         </div>
 
-        <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-2 lg:items-start">
-          <div class="grid gap-3.5">
+        <div class="grid grid-cols-1 gap-2.5 sm:gap-3.5 lg:grid-cols-2 lg:items-start">
+          <div class="grid gap-2.5 sm:gap-3.5">
             <details
               v-for="(item, i) in leftFaqs"
               :key="i"

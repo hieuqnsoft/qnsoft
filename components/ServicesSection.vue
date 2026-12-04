@@ -56,21 +56,24 @@ const directoryItems = [
 <template>
   <div>
     <!-- SECTION 2: ASYMMETRIC ECOSYSTEM BENTO GRID -->
-    <section id="services" class="qn-bento-section py-16 sm:py-20 lg:py-24" aria-labelledby="ecosystem-heading">
+    <section id="services" class="qn-bento-section py-12 sm:py-20 lg:py-24" aria-labelledby="ecosystem-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end lg:mb-12">
+        <div class="mb-6 sm:mb-10 flex flex-col justify-between gap-3 sm:gap-4 md:flex-row md:items-end lg:mb-12">
           <div class="max-w-2xl">
             <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(ecosystemEyebrow)" />
-            <h2 id="ecosystem-heading" class="mt-2.5 text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold leading-tight tracking-[-0.025em] text-ink" v-html="toInlineHtml(ecosystemTitle)" />
+            <h2 id="ecosystem-heading" class="mt-2 text-[1.5rem] sm:text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold leading-tight tracking-[-0.025em] text-ink" v-html="toInlineHtml(ecosystemTitle)" />
           </div>
-          <NuxtLink to="/dich-vu" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline">
-            <span>Khám phá toàn bộ dịch vụ</span>
-            <span aria-hidden="true">&rarr;</span>
-          </NuxtLink>
+          <div class="flex items-center justify-between md:justify-end gap-3">
+            <span class="text-[11px] font-medium text-ink-muted md:hidden">Vuốt ngang xem 6 dịch vụ &rarr;</span>
+            <NuxtLink to="/dich-vu" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-deep hover:underline">
+              <span>Khám phá tất cả</span>
+              <span aria-hidden="true">&rarr;</span>
+            </NuxtLink>
+          </div>
         </div>
 
-        <!-- 6-cell Asymmetric Bento Grid -->
-        <div class="ecosystem-bento">
+        <!-- 6-cell Asymmetric Bento Grid (Horizontal Scroll-Snap Deck on Mobile) -->
+        <div class="ecosystem-bento qn-mobile-snap">
           <!-- Cell 1: Thiết kế Website -->
           <article class="bento-web qn-bento-card-light group relative flex flex-col justify-between rounded-[1.5rem] border border-border/90 p-6 transition-all hover:border-brand-deep/40 hover:shadow-md sm:p-7">
             <div>
@@ -229,25 +232,25 @@ const directoryItems = [
     </section>
 
     <!-- SECTION 3: SERVICE DIRECTORY -->
-    <section class="qn-directory-bg border-y border-border py-16 sm:py-20" aria-labelledby="directory-heading">
+    <section class="qn-directory-bg border-y border-border py-12 sm:py-20" aria-labelledby="directory-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center">
+        <div class="mx-auto max-w-2xl text-left sm:text-center">
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(directoryEyebrow)" />
-          <h2 id="directory-heading" class="mt-2.5 text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold tracking-[-0.025em] text-ink" v-html="toInlineHtml(directoryTitle)" />
-          <p class="mt-3 text-base text-ink-muted" v-html="toInlineHtml(directorySubtitle)" />
+          <h2 id="directory-heading" class="mt-2 text-[1.5rem] sm:text-[clamp(1.75rem,2.7vw,2.5rem)] font-bold tracking-[-0.025em] text-ink" v-html="toInlineHtml(directoryTitle)" />
+          <p class="mt-2.5 sm:mt-3 text-sm sm:text-base text-ink-muted" v-html="toInlineHtml(directorySubtitle)" />
         </div>
 
-        <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-7 sm:mt-10 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
           <li v-for="item in directoryItems" :key="item.to">
             <NuxtLink
               :to="item.to"
-              class="qn-glass-card group flex h-full items-center justify-between gap-4 rounded-2xl border border-white/90 p-5 transition-all hover:-translate-y-0.5 hover:border-brand-deep/40 hover:bg-canvas hover:shadow-md"
+              class="qn-glass-card group flex h-full flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-white/90 p-3.5 sm:p-5 transition-all hover:-translate-y-0.5 hover:border-brand-deep/40 hover:bg-canvas hover:shadow-md"
             >
               <div>
-                <h3 class="text-base font-bold text-ink group-hover:text-brand-deep">{{ item.title }}</h3>
-                <p class="mt-1 text-sm text-ink-muted">{{ item.desc }}</p>
+                <h3 class="text-[0.875rem] sm:text-base font-bold text-ink group-hover:text-brand-deep leading-snug">{{ item.title }}</h3>
+                <p class="mt-1 text-xs sm:text-sm text-ink-muted leading-snug line-clamp-2">{{ item.desc }}</p>
               </div>
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors group-hover:bg-brand-deep group-hover:text-white" aria-hidden="true">
+              <span class="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors group-hover:bg-brand-deep group-hover:text-white" aria-hidden="true">
                 &rarr;
               </span>
             </NuxtLink>

@@ -79,7 +79,7 @@ const activeDemo = computed(() => heroDemos.value[activeIndex.value] || heroDemo
 </script>
 
 <template>
-  <section class="qn-hero-stage border-b border-border pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+  <section class="qn-hero-stage border-b border-border pt-6 pb-10 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
     <div class="qn-atmosphere" aria-hidden="true">
       <div class="qn-glow qn-glow-a" />
       <div class="qn-glow qn-glow-b" />
@@ -89,63 +89,67 @@ const activeDemo = computed(() => heroDemos.value[activeIndex.value] || heroDemo
     </div>
 
     <div class="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12">
         <!-- Left editorial column -->
         <div class="lg:col-span-5">
-          <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-ink-muted shadow-2xs backdrop-blur-md">
+          <div class="mb-3.5 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/80 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-ink-muted shadow-2xs backdrop-blur-md">
             <span class="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
             <span class="font-semibold tracking-wide text-ink">{{ heroBadge }}</span>
           </div>
 
-          <h1 class="text-[clamp(2.25rem,4.1vw,3.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink">
+          <h1 class="text-[1.875rem] sm:text-[clamp(2.25rem,4.1vw,3.5rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink">
             <span v-html="toInlineHtml(heroTitle)" /> <span class="text-brand-deep" v-html="toInlineHtml(heroTitleHighlight)" />
           </h1>
 
           <div
-            class="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]"
+            class="mt-3.5 sm:mt-5 max-w-xl text-[0.9375rem] sm:text-[1.0625rem] leading-relaxed text-ink-muted"
             v-html="toInlineHtml(heroSubtitle)"
           />
 
           <!-- Multipage primary actions -->
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-6 sm:mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             <button
               type="button"
-              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-deep px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover cursor-pointer"
+              class="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-brand-deep px-4 sm:px-6 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-brand-hover cursor-pointer"
               @click="store.openLeadModal('Thiết kế Website chuẩn SEO')"
             >
               <span>{{ heroCtaPrimary }}</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg class="hidden sm:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
             <NuxtLink
               to="/du-an"
-              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-canvas px-6 text-sm font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-surface"
+              class="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-canvas px-4 sm:px-6 text-xs sm:text-sm font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-surface"
             >
               {{ heroCtaSecondary }}
             </NuxtLink>
           </div>
 
           <!-- Concise capability pillars -->
-          <dl class="mt-9 grid grid-cols-3 gap-4 border-t border-border pt-6">
-            <div v-for="(pillar, idx) in heroPillars" :key="idx">
-              <dt class="tabular-nums text-xs text-ink-muted">{{ pillar.label }}</dt>
-              <dd class="mt-1 text-sm font-semibold text-ink">{{ pillar.value }}</dd>
+          <dl class="mt-6 sm:mt-9 grid grid-cols-3 gap-2 sm:gap-4 sm:border-t sm:border-border sm:pt-6">
+            <div
+              v-for="(pillar, idx) in heroPillars"
+              :key="idx"
+              class="rounded-xl border border-border/80 bg-white/75 p-2.5 text-center backdrop-blur-xs sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-left"
+            >
+              <dt class="tabular-nums text-[10px] sm:text-xs text-ink-muted">{{ pillar.label }}</dt>
+              <dd class="mt-0.5 sm:mt-1 text-xs sm:text-sm font-bold sm:font-semibold text-ink">{{ pillar.value }}</dd>
             </div>
           </dl>
         </div>
 
         <!-- Right interactive browser showcase -->
         <div class="lg:col-span-7">
-          <div class="qn-glass-card rounded-[1.75rem] border border-white/90 p-3 sm:p-5">
+          <div class="qn-glass-card rounded-[1.5rem] sm:rounded-[1.75rem] border border-white/90 p-2.5 sm:p-5">
             <!-- Top bar: interactive project switcher -->
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-              <div class="flex items-center gap-1.5" aria-hidden="true">
+            <div class="mb-2.5 sm:mb-3 flex items-center justify-between gap-2 px-1">
+              <div class="hidden sm:flex items-center gap-1.5" aria-hidden="true">
                 <span class="h-2.5 w-2.5 rounded-full bg-slate-300" />
                 <span class="h-2.5 w-2.5 rounded-full bg-slate-300" />
                 <span class="h-2.5 w-2.5 rounded-full bg-slate-300" />
               </div>
-              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Xem nhanh dự án QNSOFT">
+              <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto qn-no-scrollbar w-full sm:w-auto" role="group" aria-label="Xem nhanh dự án QNSOFT">
                 <button
                   v-for="(demo, idx) in heroDemos"
                   :key="demo.link"

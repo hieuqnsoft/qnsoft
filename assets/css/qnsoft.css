@@ -1888,3 +1888,117 @@ dialog.consult-dialog::backdrop {
     background: Highlight;
   }
 }
+
+/* ==========================================================================
+   15. MOBILE-FIRST UX POLISH (SCROLL-SNAP DECKS, PILL BARS & BOTTOM DOCK)
+   Eliminates endless 1-column vertical stacking on < 768px viewports
+   ========================================================================== */
+.qn-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.qn-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Horizontal scroll-snap card deck on mobile with peeking next card */
+  .qn-mobile-snap {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 0.875rem !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .qn-mobile-snap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .qn-mobile-snap > * {
+    flex: 0 0 82vw;
+    max-width: 21.5rem;
+    scroll-snap-align: start;
+  }
+
+  /* Compact single-row horizontal tablist on mobile */
+  .portfolio-tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    border-bottom: 0;
+  }
+
+  .portfolio-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-radius: 9999px;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8125rem;
+  }
+
+  .portfolio-tab[aria-selected="true"] {
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
+    color: #ffffff;
+  }
+
+  .portfolio-tab[aria-selected="true"]::after {
+    display: none;
+  }
+
+  /* Hide desktop floating right pills on mobile in favor of bottom action dock */
+  .qn-float-contact {
+    display: none !important;
+  }
+
+  /* Tighten vertical padding & FAQ summary spacing on small screens */
+  .faq-item > summary {
+    padding: 0.95rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .faq-answer {
+    padding: 0 1rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Mobile Sticky Frosted-Glass Bottom Conversion Dock (< 768px only) */
+.qn-mobile-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -10px 30px -12px rgba(20, 32, 48, 0.14);
+}
+
+@media (min-width: 768px) {
+  .qn-mobile-dock {
+    display: none;
+  }
+}

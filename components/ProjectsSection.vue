@@ -127,7 +127,7 @@ const visibleProjects = computed(() => {
 <template>
   <section
     id="projects"
-    class="qn-portfolio-bg py-16 sm:py-20 lg:py-24"
+    class="qn-portfolio-bg py-12 sm:py-20 lg:py-24"
     aria-labelledby="portfolio-heading"
   >
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
@@ -174,8 +174,8 @@ const visibleProjects = computed(() => {
           </button>
         </div>
 
-        <div class="mt-8">
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-5 sm:mt-8">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 qn-mobile-snap">
             <article
               v-for="item in visibleProjects"
               :key="item.slug"

@@ -49,22 +49,25 @@ const articles = computed(() => {
 </script>
 
 <template>
-  <section class="qn-editorial-bg border-t border-border py-16 sm:py-20" aria-labelledby="blog-heading">
+  <section class="qn-editorial-bg border-t border-border py-12 sm:py-20" aria-labelledby="blog-heading">
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="mb-6 sm:mb-10 flex flex-col justify-between gap-3 sm:gap-4 sm:flex-row sm:items-end">
         <div>
           <p class="tabular-nums text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Tin tức &amp; Kiến thức</p>
-          <h2 id="blog-heading" class="mt-2 text-[clamp(1.75rem,2.7vw,2.35rem)] font-bold tracking-[-0.025em] text-ink">
+          <h2 id="blog-heading" class="mt-2 text-[1.5rem] sm:text-[clamp(1.75rem,2.7vw,2.35rem)] font-bold tracking-[-0.025em] text-ink">
             Chia sẻ chuyên môn từ đội ngũ QNSOFT.
           </h2>
         </div>
-        <NuxtLink to="/tin-tuc" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline">
-          <span>Đọc thêm tại chuyên mục Tin tức</span>
-          <span aria-hidden="true">&rarr;</span>
-        </NuxtLink>
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span class="text-[11px] font-medium text-ink-muted md:hidden">Vuốt ngang đọc bài &rarr;</span>
+          <NuxtLink to="/tin-tuc" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-deep hover:underline">
+            <span>Xem chuyên mục Tin tức</span>
+            <span aria-hidden="true">&rarr;</span>
+          </NuxtLink>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3 qn-mobile-snap">
         <article
           v-for="article in articles"
           :key="article.slug"
