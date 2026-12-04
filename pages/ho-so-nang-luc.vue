@@ -1,15 +1,35 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useWpApi } from '~/composables/useWpApi'
+import { useYoastSeo } from '~/composables/useYoastSeo'
 import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
 
+const api = useWpApi()
 const pageRoot = ref<HTMLElement | null>(null)
 useQnsoftInteractions(pageRoot)
 
-usePageSeo({
-  title: 'Hồ sơ năng lực trực tuyến | Công ty TNHH Công nghệ QNSOFT',
-  description: 'Hồ sơ năng lực Công ty TNHH Công nghệ QNSOFT (MST 4101597485): đội ngũ kỹ sư, quy trình triển khai 5 bước chuẩn hóa và 300+ dự án đã bàn giao.',
-})
-useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Hồ sơ năng lực', path: '/ho-so-nang-luc' }])
+const { data: page } = await useAsyncData('page-ho-so-nang-luc', () =>
+  api.getSingle('ho-so-nang-luc', 'page')
+)
+
+const heroExcerpt = computed(
+  () =>
+    toInlineHtml(page.value?.excerpt) ||
+    'Tài liệu tổng hợp năng lực pháp lý, giải pháp kỹ thuật, quy trình triển khai và dự án thực tế của QNSOFT — đơn vị chuyên thiết kế website chuẩn SEO, lập trình Web App và tăng trưởng trực tuyến tại Quy Nhơn, phục vụ doanh nghiệp trên toàn quốc.'
+)
+
+useYoastSeo(
+  () => page.value?.yoast_head_json,
+  () => ({
+    title: 'Hồ sơ năng lực trực tuyến | Công ty TNHH Công nghệ QNSOFT',
+    description:
+      'Hồ sơ năng lực Công ty TNHH Công nghệ QNSOFT (MST 4101597485): đội ngũ kỹ sư, quy trình triển khai 5 bước chuẩn hóa và 300+ dự án đã bàn giao.',
+  })
+)
+useBreadcrumbSchema([
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Hồ sơ năng lực', path: '/ho-so-nang-luc' },
+])
 </script>
 
 <template>
@@ -52,9 +72,7 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Hồ sơ năng
               Hồ sơ năng lực <span class="text-brand-deep">Công ty TNHH Công nghệ QNSOFT.</span>
             </h1>
 
-            <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
-              Tài liệu tổng hợp năng lực pháp lý, giải pháp kỹ thuật, quy trình triển khai và dự án thực tế của QNSOFT — đơn vị chuyên thiết kế website chuẩn SEO, lập trình Web App và tăng trưởng trực tuyến tại Quy Nhơn, phục vụ doanh nghiệp trên toàn quốc.
-            </p>
+            <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]" v-html="heroExcerpt" />
 
             <!-- Dossier Executive Actions -->
             <div class="no-print mt-7 flex flex-wrap items-center gap-3">

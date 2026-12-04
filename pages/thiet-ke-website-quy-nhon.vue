@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { useWpApi } from "~/composables/useWpApi";
 import { useYoastSeo } from "~/composables/useYoastSeo";
 import { useQnsoftInteractions } from "~/composables/useQnsoftInteractions";
@@ -11,6 +11,63 @@ useQnsoftInteractions(pageRoot);
 const { data: wpPage } = await useAsyncData(
   "page-thiet-ke-website-quy-nhon",
   () => api.getSingle("thiet-ke-website-quy-nhon", "page"),
+);
+
+const scf = computed<Record<string, any>>(() => (wpPage.value?.scf as any) || {});
+const heroBadge = computed(
+  () =>
+    scf.value.qn_hero_badge ||
+    "Công ty thiết kế website tại Quy Nhơn · 182 Hai Bà Trưng",
+);
+const heroTitleBefore = computed(
+  () => scf.value.qn_hero_title_before || "Thiết kế Website Quy Nhơn",
+);
+const heroTitleHighlight = computed(
+  () => scf.value.qn_hero_title_highlight || "chuẩn SEO",
+);
+const heroSubtitle = computed(
+  () =>
+    scf.value.qn_hero_subtitle ||
+    "<strong>Công ty TNHH Công nghệ QNSOFT</strong> đồng hành trực tiếp cùng doanh nghiệp, khách sạn, nhà hàng và cửa hàng tại Quy Nhơn xây dựng website giao diện thiết kế riêng, tối ưu lên top tìm kiếm Google khu vực Quy Nhơn, tải nhanh trên di động và dễ dàng chốt đơn qua Zalo, Hotline.",
+);
+
+const defaultQnFaqs = [
+  {
+    question: "Chi phí thiết kế website tại Quy Nhơn trọn gói ở QNSOFT là bao nhiêu?",
+    answer:
+      "QNSOFT cung cấp 3 mức ngân sách rõ ràng: <strong>Gói Cơ Bản 6 triệu đồng</strong> (phù hợp hộ kinh doanh, dịch vụ địa phương), <strong>Web Chuyên Nghiệp 9 triệu đồng</strong> (giao diện thiết kế riêng chuẩn SEO cho doanh nghiệp, du lịch, bán hàng) và <strong>Gói Yêu Cầu</strong> báo giá theo từng tính năng riêng (đa ngôn ngữ, đặt phòng/tour chuyên sâu, Web App).",
+  },
+  {
+    question: "Tôi có thể gặp trực tiếp đội ngũ QNSOFT tại Quy Nhơn để trao đổi không?",
+    answer:
+      "Hoàn toàn được. Khách hàng có thể ghé trực tiếp văn phòng <strong>Công ty TNHH Công nghệ QNSOFT tại 182 Hai Bà Trưng, Quy Nhơn</strong> hoặc hẹn kỹ thuật viên QNSOFT đến tận doanh nghiệp, cửa hàng, khách sạn của bạn tại Quy Nhơn để khảo sát và tư vấn cấu trúc website miễn phí.",
+  },
+  {
+    question: "Website có được tối ưu chuẩn SEO Local để dễ lên top tìm kiếm tại Quy Nhơn không?",
+    answer:
+      "Có. QNSOFT tối ưu đồng bộ cấu trúc <strong>LocalBusiness Schema JSON-LD</strong>, thẻ heading H1–H3 chuẩn ngữ nghĩa, URL sạch, Sitemap XML, tốc độ tải trang Core Web Vitals, nhúng bản đồ Google Maps và hỗ trợ liên kết Google Business Profile giúp website dễ xuất hiện khi khách tìm dịch vụ tại Quy Nhơn.",
+  },
+  {
+    question: "Thời gian hoàn thiện một website tại Quy Nhơn mất bao lâu?",
+    answer:
+      "Website giới thiệu doanh nghiệp hoặc bán hàng tiêu chuẩn hoàn thành trong <strong>7 đến 15 ngày làm việc</strong>. Với website du lịch đa ngôn ngữ hoặc Web App lập trình theo quy trình riêng, QNSOFT lập tiến độ từng mốc rõ ràng từ 20 đến 35 ngày.",
+  },
+  {
+    question: "Sau khi bàn giao, khách hàng có toàn quyền sở hữu website và tự quản trị không?",
+    answer:
+      "Có. QNSOFT bàn giao đầy đủ tài khoản quản trị cao nhất, mã nguồn, tên miền và hướng dẫn sử dụng 1-1 trực tiếp tại Quy Nhơn hoặc qua video call để nhân sự của bạn chủ động đăng bài, cập nhật giá và hình ảnh dễ dàng.",
+  },
+  {
+    question: "QNSOFT có ký hợp đồng kinh tế, bảo hành dài hạn và xuất hóa đơn VAT không?",
+    answer:
+      "Có. Mọi dự án đều được ký hợp đồng trực tiếp với <strong>Công ty TNHH Công nghệ QNSOFT (MST: 4101597485)</strong>, bảo hành kỹ thuật 24/7 và xuất hóa đơn giá trị gia tăng (VAT) điện tử hợp lệ theo quy định.",
+  },
+];
+
+const qnFaqs = computed(() =>
+  Array.isArray(scf.value.qn_faq_items) && scf.value.qn_faq_items.length > 0
+    ? scf.value.qn_faq_items
+    : defaultQnFaqs,
 );
 
 const cleanups: Array<() => void> = [];
@@ -230,27 +287,20 @@ useFaqSchema([
                 class="h-2 w-2 rounded-full bg-brand-deep"
                 aria-hidden="true"
               ></span>
-              <span
-                >Công ty thiết kế website tại Quy Nhơn · 182 Hai Bà Trưng</span
-              >
+              <span v-html="toInlineHtml(heroBadge)" />
             </div>
 
             <h1
               class="mt-5 text-[clamp(2.25rem,4.3vw,3.85rem)] font-extrabold leading-[1.09] tracking-[-0.032em] text-ink"
             >
-              Thiết kế Website Quy Nhơn
-              <span class="block text-brand-deep">chuẩn SEO</span>
+              <span v-html="toInlineHtml(heroTitleBefore)" />
+              <span class="block text-brand-deep" v-html="toInlineHtml(heroTitleHighlight)" />
             </h1>
 
             <p
               class="mt-5 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg"
-            >
-              <strong>Công ty TNHH Công nghệ QNSOFT</strong> đồng hành trực tiếp
-              cùng doanh nghiệp, khách sạn, nhà hàng và cửa hàng tại Quy Nhơn
-              xây dựng website giao diện thiết kế riêng, tối ưu lên top tìm kiếm
-              Google khu vực Quy Nhơn, tải nhanh trên di động và dễ dàng chốt
-              đơn qua Zalo, Hotline.
-            </p>
+              v-html="toInlineHtml(heroSubtitle)"
+            />
 
             <div class="mt-7 flex flex-wrap items-center gap-3.5">
               <button
@@ -2230,90 +2280,14 @@ useFaqSchema([
 
           <!-- Right Non-Exclusive Native <details> Accordion List -->
           <div id="qn-faq-list" class="space-y-3.5 lg:col-span-8">
-            <details class="qn-acc-item" open>
-              <summary>
-                Chi phí thiết kế website tại Quy Nhơn trọn gói ở QNSOFT là bao
-                nhiêu?
-              </summary>
-              <div class="qn-acc-body">
-                QNSOFT cung cấp 3 mức ngân sách rõ ràng:
-                <strong>Gói Cơ Bản 6 triệu đồng</strong> (phù hợp hộ kinh doanh,
-                dịch vụ địa phương),
-                <strong>Web Chuyên Nghiệp 9 triệu đồng</strong> (giao diện thiết
-                kế riêng chuẩn SEO cho doanh nghiệp, du lịch, bán hàng) và
-                <strong>Gói Yêu Cầu</strong> báo giá theo từng tính năng riêng
-                (đa ngôn ngữ, đặt phòng/tour chuyên sâu, Web App).
-              </div>
-            </details>
-
-            <details class="qn-acc-item">
-              <summary>
-                Tôi có thể gặp trực tiếp đội ngũ QNSOFT tại Quy Nhơn để trao đổi
-                không?
-              </summary>
-              <div class="qn-acc-body">
-                Hoàn toàn được. Khách hàng có thể ghé trực tiếp văn phòng
-                <strong
-                  >Công ty TNHH Công nghệ QNSOFT tại 182 Hai Bà Trưng, Quy
-                  Nhơn</strong
-                >
-                hoặc hẹn kỹ thuật viên QNSOFT đến tận doanh nghiệp, cửa hàng,
-                khách sạn của bạn tại Quy Nhơn để khảo sát và tư vấn cấu trúc
-                website miễn phí.
-              </div>
-            </details>
-
-            <details class="qn-acc-item">
-              <summary>
-                Website có được tối ưu chuẩn SEO Local để dễ lên top tìm kiếm
-                tại Quy Nhơn không?
-              </summary>
-              <div class="qn-acc-body">
-                Có. QNSOFT tối ưu đồng bộ cấu trúc
-                <strong>LocalBusiness Schema JSON-LD</strong>, thẻ heading H1–H3
-                chuẩn ngữ nghĩa, URL sạch, Sitemap XML, tốc độ tải trang Core
-                Web Vitals, nhúng bản đồ Google Maps và hỗ trợ liên kết Google
-                Business Profile giúp website dễ xuất hiện khi khách tìm dịch vụ
-                tại Quy Nhơn.
-              </div>
-            </details>
-
-            <details class="qn-acc-item">
-              <summary>
-                Thời gian hoàn thiện một website tại Quy Nhơn mất bao lâu?
-              </summary>
-              <div class="qn-acc-body">
-                Website giới thiệu doanh nghiệp hoặc bán hàng tiêu chuẩn hoàn
-                thành trong <strong>7 đến 15 ngày làm việc</strong>. Với website
-                du lịch đa ngôn ngữ hoặc Web App lập trình theo quy trình riêng,
-                QNSOFT lập tiến độ từng mốc rõ ràng từ 20 đến 35 ngày.
-              </div>
-            </details>
-
-            <details class="qn-acc-item">
-              <summary>
-                Sau khi bàn giao, khách hàng có toàn quyền sở hữu website và tự
-                quản trị không?
-              </summary>
-              <div class="qn-acc-body">
-                Có. QNSOFT bàn giao đầy đủ tài khoản quản trị cao nhất, mã
-                nguồn, tên miền và hướng dẫn sử dụng 1-1 trực tiếp tại Quy Nhơn
-                hoặc qua video call để nhân sự của bạn chủ động đăng bài, cập
-                nhật giá và hình ảnh dễ dàng.
-              </div>
-            </details>
-
-            <details class="qn-acc-item">
-              <summary>
-                QNSOFT có ký hợp đồng kinh tế, bảo hành dài hạn và xuất hóa đơn
-                VAT không?
-              </summary>
-              <div class="qn-acc-body">
-                Có. Mọi dự án đều được ký hợp đồng trực tiếp với
-                <strong>Công ty TNHH Công nghệ QNSOFT (MST: 4101597485)</strong
-                >, bảo hành kỹ thuật 24/7 và xuất hóa đơn giá trị gia tăng (VAT)
-                điện tử hợp lệ theo quy định.
-              </div>
+            <details
+              v-for="(faq, idx) in qnFaqs"
+              :key="idx"
+              class="qn-acc-item"
+              :open="idx === 0"
+            >
+              <summary v-html="toInlineHtml(faq.question)" />
+              <div class="qn-acc-body" v-html="toInlineHtml(faq.answer)" />
             </details>
           </div>
         </div>

@@ -1,15 +1,29 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useWpApi } from '~/composables/useWpApi'
+import { useYoastSeo } from '~/composables/useYoastSeo'
 import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
 
+const api = useWpApi()
 const pageRoot = ref<HTMLElement | null>(null)
 useQnsoftInteractions(pageRoot)
 
-usePageSeo({
-  title: 'Phương thức thanh toán Vietcombank & VietQR | QNSOFT',
-  description: 'Hướng dẫn thanh toán chuyển khoản Vietcombank STK 1021479750 — Công ty TNHH Công nghệ QNSOFT, quét mã VietQR nhanh và tiến độ thanh toán minh bạch.',
-})
-useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Phương thức thanh toán', path: '/chinh-sach/phuong-thuc-thanh-toan' }])
+const { data: page } = await useAsyncData('policy-phuong-thuc-thanh-toan', () =>
+  api.getSingle('phuong-thuc-thanh-toan', 'page')
+)
+
+useYoastSeo(
+  () => page.value?.yoast_head_json,
+  () => ({
+    title: 'Phương thức thanh toán Vietcombank & VietQR | QNSOFT',
+    description:
+      'Hướng dẫn thanh toán chuyển khoản Vietcombank STK 1021479750 — Công ty TNHH Công nghệ QNSOFT, quét mã VietQR nhanh và tiến độ thanh toán minh bạch.',
+  })
+)
+useBreadcrumbSchema([
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Phương thức thanh toán', path: '/chinh-sach/phuong-thuc-thanh-toan' },
+])
 </script>
 
 <template>

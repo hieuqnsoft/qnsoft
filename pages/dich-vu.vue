@@ -1,15 +1,35 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useWpApi } from '~/composables/useWpApi'
+import { useYoastSeo } from '~/composables/useYoastSeo'
 import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
 
+const api = useWpApi()
 const pageRoot = ref<HTMLElement | null>(null)
 useQnsoftInteractions(pageRoot)
 
-usePageSeo({
-  title: 'Hệ sinh thái Dịch vụ Website, Web App & Marketing | QNSOFT',
-  description: 'Tổng hợp 6 dịch vụ cốt lõi của QNSOFT: Thiết kế Website chuẩn SEO, Lập trình Web App, Quảng cáo Online, Content SEO, Chăm sóc Website & Hosting.',
-})
-useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Dịch vụ', path: '/dich-vu' }])
+const { data: page } = await useAsyncData('page-dich-vu', () =>
+  api.getSingle('dich-vu', 'page')
+)
+
+const heroExcerpt = computed(
+  () =>
+    toInlineHtml(page.value?.excerpt) ||
+    'Từ thiết kế website chuẩn SEO, lập trình Web App quản trị đến quảng cáo trực tuyến, Content Marketing và hạ tầng vận hành — QNSOFT cung cấp giải pháp đồng bộ cho doanh nghiệp.'
+)
+
+useYoastSeo(
+  () => page.value?.yoast_head_json,
+  () => ({
+    title: 'Hệ sinh thái Dịch vụ Website, Web App & Marketing | QNSOFT',
+    description:
+      'Tổng hợp 6 dịch vụ cốt lõi của QNSOFT: Thiết kế Website chuẩn SEO, Lập trình Web App, Quảng cáo Online, Content SEO, Chăm sóc Website & Hosting.',
+  })
+)
+useBreadcrumbSchema([
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Dịch vụ', path: '/dich-vu' },
+])
 </script>
 
 <template>

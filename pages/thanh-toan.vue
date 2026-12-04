@@ -1,15 +1,43 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useWpApi } from '~/composables/useWpApi'
+import { useYoastSeo } from '~/composables/useYoastSeo'
+import { useConfigStore } from '~/stores/config'
 import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
 
+const api = useWpApi()
+const store = useConfigStore()
 const pageRoot = ref<HTMLElement | null>(null)
 useQnsoftInteractions(pageRoot)
 
-usePageSeo({
-  title: 'Thông tin thanh toán Vietcombank | QNSOFT',
-  description: 'Thông tin chuyển khoản ngân hàng Vietcombank chính thức của Công ty TNHH Công nghệ QNSOFT — STK 1021479750, hỗ trợ VietQR và xuất hóa đơn VAT.',
+const { data: page } = await useAsyncData('page-thanh-toan', () =>
+  api.getSingle('thanh-toan', 'page')
+)
+
+const heroExcerpt = computed(
+  () =>
+    toInlineHtml(page.value?.excerpt) ||
+    'Quét mã VietQR chuẩn Napas 247 hoặc sao chép nhanh số tài khoản Vietcombank chính thức của QNSOFT. Giao dịch an toàn, đối soát tự động và xuất hóa đơn VAT đầy đủ.'
+)
+const hotline = computed(() => store.config?.contact?.hotline || '0902 599 444')
+const hotlineDigits = computed(() => hotline.value.replace(/\s+/g, ''))
+const wpExtraContent = computed(() => {
+  const html = extractRawHtml(page.value?.content)
+  return toPlainText(html).length > 0 ? html : ''
 })
-useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Thanh toán', path: '/thanh-toan' }])
+
+useYoastSeo(
+  () => page.value?.yoast_head_json,
+  () => ({
+    title: 'Thông tin thanh toán Vietcombank | QNSOFT',
+    description:
+      'Thông tin chuyển khoản ngân hàng Vietcombank chính thức của Công ty TNHH Công nghệ QNSOFT — STK 1021479750, hỗ trợ VietQR và xuất hóa đơn VAT.',
+  })
+)
+useBreadcrumbSchema([
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Thanh toán', path: '/thanh-toan' },
+])
 </script>
 
 <template>
@@ -42,9 +70,7 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Thanh toán', 
             <h1 class="mt-4 text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-white">
               Thông tin thanh toán <span class="text-[#83bf3f]">Công ty TNHH Công Nghệ QNSOFT.</span>
             </h1>
-            <p class="mt-3 text-base leading-relaxed text-white/80">
-              Quét mã VietQR chuẩn Napas 247 hoặc sao chép nhanh số tài khoản Vietcombank chính thức của QNSOFT. Giao dịch an toàn, đối soát tự động và xuất hóa đơn VAT đầy đủ.
-            </p>
+            <p class="mt-3 text-base leading-relaxed text-white/80" v-html="heroExcerpt" />
           </div>
 
           <div class="no-print flex flex-wrap items-center gap-3">
@@ -52,8 +78,8 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Thanh toán', 
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
               <span>In phiếu chuyển khoản</span>
             </button>
-            <a href="tel:0902599444" class="inline-flex min-h-11 items-center justify-center rounded-full bg-[#83bf3f] px-5 text-sm font-bold text-[#00351f] transition-colors hover:bg-white">
-              Xác nhận Zalo: 0902 599 444
+            <a :href="`tel:${hotlineDigits}`" class="inline-flex min-h-11 items-center justify-center rounded-full bg-[#83bf3f] px-5 text-sm font-bold text-[#00351f] transition-colors hover:bg-white">
+              Xác nhận Zalo: {{ hotline }}
             </a>
           </div>
         </div>

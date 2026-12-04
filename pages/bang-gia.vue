@@ -1,20 +1,129 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useWpApi } from '~/composables/useWpApi'
+import { useYoastSeo } from '~/composables/useYoastSeo'
 import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
 
+const api = useWpApi()
 const pageRoot = ref<HTMLElement | null>(null)
 useQnsoftInteractions(pageRoot)
 
-usePageSeo({
-  title: 'Bảng giá Thiết kế Website & Web App Trọn Gói | QNSOFT',
-  description: 'Bảng giá thiết kế website minh bạch tại QNSOFT: Gói Cơ Bản 6 triệu, Web Chuyên Nghiệp 9 triệu và Web App theo yêu cầu. Bảo hành 24/7, xuất VAT.',
+const { data: page } = await useAsyncData('page-bang-gia', () =>
+  api.getSingle('bang-gia', 'page')
+)
+
+const scf = computed<Record<string, any>>(() => (page.value?.scf as any) || {})
+
+const pricingBadge = computed(() => scf.value.pricing_badge || 'Chi phí triển khai minh bạch')
+const pricingTitle = computed(
+  () => scf.value.pricing_hero_title || 'Chọn gói website phù hợp quy mô doanh nghiệp.'
+)
+const pricingSubtitle = computed(
+  () =>
+    scf.value.pricing_hero_subtitle ||
+    toPlainText(page.value?.excerpt) ||
+    'Báo giá rõ ràng theo từng hạng mục, không phát sinh chi phí ẩn. Mọi gói đều bảo đảm chuẩn SEO on-page, hiển thị tốt trên mọi thiết bị và hỗ trợ kỹ thuật 24/7.'
+)
+
+const defaultPlans = [
+  {
+    name: 'Gói Website Cơ Bản',
+    badge: 'Khởi đầu tinh gọn',
+    price: '6 triệu',
+    unit: '/ trọn gói',
+    description: 'Phù hợp với công ty nhỏ, cửa hàng và startup mới thành lập.',
+    is_featured: false,
+    cta: 'Đăng ký Gói Cơ Bản',
+    service: 'thiet-ke-website',
+    features: [
+      'Giao diện hiện đại tùy chỉnh màu sắc theo thương hiệu',
+      'Tương thích chuẩn trên điện thoại, máy tính bảng & PC',
+      'Tối ưu cấu trúc SEO on-page cơ bản & tốc độ tải',
+      'Trang quản trị tiếng Việt dễ cập nhật tin tức, sản phẩm',
+      'Tích hợp nút gọi nhanh, Zalo, Messenger & bản đồ',
+      'Bảo hành kỹ thuật và hỗ trợ 24/7 qua Hotline/Zalo',
+    ],
+  },
+  {
+    name: 'Web Chuyên Nghiệp',
+    badge: 'Phổ biến',
+    price: '9 triệu',
+    unit: '/ trọn gói',
+    description: 'Phù hợp với doanh nghiệp quy mô vừa, cần tối ưu thương hiệu và SEO.',
+    is_featured: true,
+    cta: 'Chọn Gói Chuyên Nghiệp',
+    service: 'thiet-ke-website',
+    features: [
+      'Thiết kế bố cục riêng theo nhận diện & hành trình khách hàng',
+      'Tối ưu chuyên sâu SEO kỹ thuật, Schema & Core Web Vitals',
+      'Hỗ trợ giỏ hàng / đặt lịch / gửi yêu cầu báo giá tự động',
+      'Tích hợp Google Analytics 4, Search Console & pixel Ads',
+      'Cấu hình bảo mật SSL, chống spam form & sao lưu tự động',
+      'Hướng dẫn quản trị 1-1 và hỗ trợ vận hành 24/7',
+    ],
+  },
+  {
+    name: 'Website & Web App Yêu Cầu',
+    badge: 'Giải pháp riêng biệt',
+    price: 'Liên hệ',
+    unit: '/ theo hạng mục',
+    description: 'Phù hợp doanh nghiệp có quy trình đặc thù, đa ngôn ngữ hoặc hệ thống quản trị.',
+    is_featured: false,
+    cta: 'Nhận báo giá theo yêu cầu',
+    service: 'lap-trinh-web-app',
+    features: [
+      'Khảo sát nghiệp vụ & thiết kế UI/UX độc quyền từ đầu',
+      'Lập trình phân hệ CRM, quản lý đơn hàng, kho & nhân sự',
+      'Tích hợp API thanh toán, vận chuyển, ERP hoặc đa ngôn ngữ',
+      'Hạ tầng máy chủ riêng tối ưu cho lượng truy cập lớn',
+      'Bàn giao đầy đủ tài liệu kỹ thuật & phân quyền hệ thống',
+      'Cam kết SLA bảo trì & nâng cấp dài hạn theo lộ trình',
+    ],
+  },
+]
+
+const plans = computed(() => {
+  if (Array.isArray(scf.value.pricing_plans) && scf.value.pricing_plans.length > 0) {
+    return scf.value.pricing_plans.map((p: any, idx: number) => ({
+      name: p.name || defaultPlans[idx]?.name || 'Gói dịch vụ',
+      badge: p.badge || defaultPlans[idx]?.badge || '',
+      price: p.price || defaultPlans[idx]?.price || 'Liên hệ',
+      unit: p.price && /liên hệ/i.test(p.price) ? '/ theo hạng mục' : '/ trọn gói',
+      description: p.description || defaultPlans[idx]?.description || '',
+      is_featured: Boolean(p.is_featured),
+      cta: p.is_featured ? 'Chọn Gói Chuyên Nghiệp' : `Đăng ký ${p.name || 'gói này'}`,
+      service: idx === 2 ? 'lap-trinh-web-app' : 'thiet-ke-website',
+      features:
+        typeof p.features === 'string' && p.features.trim()
+          ? p.features.split(/\r?\n/).map((s: string) => s.trim()).filter(Boolean)
+          : defaultPlans[idx]?.features || [],
+    }))
+  }
+  return defaultPlans
 })
-useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Bảng giá', path: '/bang-gia' }])
+
+const wpExtraContent = computed(() => {
+  const html = extractRawHtml(page.value?.content)
+  return toPlainText(html).length > 0 ? html : ''
+})
+
+useYoastSeo(
+  () => page.value?.yoast_head_json,
+  () => ({
+    title: 'Bảng giá Thiết kế Website & Web App Trọn Gói | QNSOFT',
+    description:
+      'Bảng giá thiết kế website minh bạch tại QNSOFT: Gói Cơ Bản 6 triệu, Web Chuyên Nghiệp 9 triệu và Web App theo yêu cầu. Bảo hành 24/7, xuất VAT.',
+  })
+)
+useBreadcrumbSchema([
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Bảng giá', path: '/bang-gia' },
+])
 </script>
 
 <template>
   <div ref="pageRoot">
-<section class="qn-page-hero border-b border-border pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <section class="qn-page-hero border-b border-border pt-8 pb-12 sm:pt-12 sm:pb-16">
       <div class="qn-atmosphere" aria-hidden="true">
         <div class="qn-glow qn-glow-a"></div>
         <div class="qn-glow qn-glow-b"></div>
@@ -29,106 +138,83 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Bảng giá', 
             <li aria-current="page" class="font-semibold text-ink">Bảng giá dịch vụ</li>
           </ol>
         </nav>
-        
+
         <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Chi phí triển khai minh bạch</p>
-          <h1 class="mt-3 text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink">Chọn gói website <span class="text-brand-deep">phù hợp quy mô</span> doanh nghiệp.</h1>
-          <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">Báo giá rõ ràng theo từng hạng mục, không phát sinh chi phí ẩn. Mọi gói đều bảo đảm chuẩn SEO on-page, hiển thị tốt trên mọi thiết bị và hỗ trợ kỹ thuật 24/7.</p>
-          
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(pricingBadge)" />
+          <h1 class="mt-3 text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink" v-html="toInlineHtml(pricingTitle)" />
+          <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]" v-html="toInlineHtml(pricingSubtitle)" />
         </div>
       </div>
     </section>
-    <!-- 3 Verified Pricing Packages -->
+
+    <!-- Dynamic Pricing Packages -->
     <section class="qn-bento-section py-14 sm:py-20" aria-labelledby="pricing-tiers-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <h2 id="pricing-tiers-heading" class="sr-only">Các gói thiết kế website QNSOFT</h2>
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
-          <!-- Tier 1: Cơ bản -->
-          <article class="qn-bento-card-light flex flex-col justify-between rounded-[1.5rem] border border-border p-7">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Khởi đầu tinh gọn</p>
-              <h3 class="mt-2 text-xl font-bold text-ink">Gói Website Cơ Bản</h3>
-              <p class="mt-1.5 text-sm text-ink-muted">Phù hợp với công ty nhỏ, cửa hàng và startup mới thành lập.</p>
-              <p class="mt-6 flex items-baseline gap-1.5">
-                <span class="tabular-nums text-4xl font-extrabold tracking-tight text-ink">6 triệu</span>
-                <span class="text-sm text-ink-muted">/ trọn gói</span>
-              </p>
-              <ul class="mt-6 space-y-3 border-t border-border pt-6 text-sm text-ink">
-                <li>Giao diện hiện đại tùy chỉnh màu sắc theo thương hiệu</li>
-                <li>Tương thích chuẩn trên điện thoại, máy tính bảng &amp; PC</li>
-                <li>Tối ưu cấu trúc SEO on-page cơ bản &amp; tốc độ tải</li>
-                <li>Trang quản trị tiếng Việt dễ cập nhật tin tức, sản phẩm</li>
-                <li>Tích hợp nút gọi nhanh, Zalo, Messenger &amp; bản đồ</li>
-                <li>Bảo hành kỹ thuật và hỗ trợ 24/7 qua Hotline/Zalo</li>
-              </ul>
-            </div>
-            <div class="mt-8">
-              <button type="button" data-open-consult data-consult-service="thiet-ke-website" class="flex min-h-12 w-full items-center justify-center rounded-full border border-ink bg-canvas px-6 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white cursor-pointer">
-                Đăng ký Gói Cơ Bản
-              </button>
-            </div>
-          </article>
-
-          <!-- Tier 2: Chuyên nghiệp (Recommended) -->
-          <article class="qn-bento-card-dark relative flex flex-col justify-between rounded-[1.5rem] border border-brand/40 p-7 text-white">
+          <article
+            v-for="(plan, idx) in plans"
+            :key="idx"
+            class="flex flex-col justify-between rounded-[1.5rem] p-7"
+            :class="plan.is_featured
+              ? 'qn-bento-card-dark relative border border-brand/40 text-white'
+              : 'qn-bento-card-light border border-border'"
+          >
             <div>
               <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-semibold uppercase tracking-wider text-brand">Được lựa chọn nhiều nhất</p>
-                <span class="rounded-full bg-brand/20 px-2.5 py-0.5 text-[11px] font-semibold text-brand">Phổ biến</span>
+                <p
+                  class="text-xs font-semibold uppercase tracking-wider"
+                  :class="plan.is_featured ? 'text-brand' : 'text-ink-muted'"
+                >
+                  {{ plan.is_featured ? 'Được lựa chọn nhiều nhất' : (plan.badge || 'Gói tiêu chuẩn') }}
+                </p>
+                <span
+                  v-if="plan.is_featured && plan.badge"
+                  class="rounded-full bg-brand/20 px-2.5 py-0.5 text-[11px] font-semibold text-brand"
+                >
+                  {{ plan.badge }}
+                </span>
               </div>
-              <h3 class="mt-2 text-xl font-bold text-white">Web Chuyên Nghiệp</h3>
-              <p class="mt-1.5 text-sm text-white/75">Phù hợp với doanh nghiệp quy mô vừa, cần tối ưu thương hiệu và SEO.</p>
+              <h3 class="mt-2 text-xl font-bold" :class="plan.is_featured ? 'text-white' : 'text-ink'" v-html="toInlineHtml(plan.name)" />
+              <p class="mt-1.5 text-sm" :class="plan.is_featured ? 'text-white/75' : 'text-ink-muted'" v-html="toInlineHtml(plan.description)" />
               <p class="mt-6 flex items-baseline gap-1.5">
-                <span class="tabular-nums text-4xl font-extrabold tracking-tight text-white">9 triệu</span>
-                <span class="text-sm text-white/70">/ trọn gói</span>
+                <span class="tabular-nums text-4xl font-extrabold tracking-tight" :class="plan.is_featured ? 'text-white' : 'text-ink'">{{ plan.price }}</span>
+                <span class="text-sm" :class="plan.is_featured ? 'text-white/70' : 'text-ink-muted'">{{ plan.unit }}</span>
               </p>
-              <ul class="mt-6 space-y-3 border-t border-white/15 pt-6 text-sm text-white/90">
-                <li>Thiết kế bố cục riêng theo nhận diện &amp; hành trình khách hàng</li>
-                <li>Tối ưu chuyên sâu SEO kỹ thuật, Schema &amp; Core Web Vitals</li>
-                <li>Hỗ trợ giỏ hàng / đặt lịch / gửi yêu cầu báo giá tự động</li>
-                <li>Tích hợp Google Analytics 4, Search Console &amp; pixel Ads</li>
-                <li>Cấu hình bảo mật SSL, chống spam form &amp; sao lưu tự động</li>
-                <li>Hướng dẫn quản trị 1-1 và hỗ trợ vận hành 24/7</li>
+              <ul
+                class="mt-6 space-y-3 border-t pt-6 text-sm"
+                :class="plan.is_featured ? 'border-white/15 text-white/90' : 'border-border text-ink'"
+              >
+                <li v-for="(feat, fIdx) in plan.features" :key="fIdx" v-html="toInlineHtml(feat)" />
               </ul>
             </div>
             <div class="mt-8">
-              <button type="button" data-open-consult data-consult-service="thiet-ke-website" class="flex min-h-12 w-full items-center justify-center rounded-full bg-brand px-6 text-sm font-bold text-ink transition-colors hover:bg-white cursor-pointer">
-                Chọn Gói Chuyên Nghiệp
-              </button>
-            </div>
-          </article>
-
-          <!-- Tier 3: Theo yêu cầu -->
-          <article class="qn-bento-card-light flex flex-col justify-between rounded-[1.5rem] border border-border p-7">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-brand-deep">Giải pháp riêng biệt</p>
-              <h3 class="mt-2 text-xl font-bold text-ink">Website &amp; Web App Yêu Cầu</h3>
-              <p class="mt-1.5 text-sm text-ink-muted">Phù hợp doanh nghiệp có quy trình đặc thù, đa ngôn ngữ hoặc hệ thống quản trị.</p>
-              <p class="mt-6 flex items-baseline gap-1.5">
-                <span class="text-4xl font-extrabold tracking-tight text-ink">Liên hệ</span>
-                <span class="text-sm text-ink-muted">/ theo hạng mục</span>
-              </p>
-              <ul class="mt-6 space-y-3 border-t border-border pt-6 text-sm text-ink">
-                <li>Khảo sát nghiệp vụ &amp; thiết kế UI/UX độc quyền từ đầu</li>
-                <li>Lập trình phân hệ CRM, quản lý đơn hàng, kho &amp; nhân sự</li>
-                <li>Tích hợp API thanh toán, vận chuyển, ERP hoặc đa ngôn ngữ</li>
-                <li>Hạ tầng máy chủ riêng tối ưu cho lượng truy cập lớn</li>
-                <li>Bàn giao đầy đủ tài liệu kỹ thuật &amp; phân quyền hệ thống</li>
-                <li>Cam kết SLA bảo trì &amp; nâng cấp dài hạn theo lộ trình</li>
-              </ul>
-            </div>
-            <div class="mt-8">
-              <button type="button" data-open-consult data-consult-service="lap-trinh-web-app" class="flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep cursor-pointer">
-                Nhận báo giá theo yêu cầu
+              <button
+                type="button"
+                data-open-consult
+                :data-consult-service="plan.service"
+                class="flex min-h-12 w-full items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors cursor-pointer"
+                :class="plan.is_featured
+                  ? 'bg-brand font-bold text-ink hover:bg-white'
+                  : idx === 2
+                    ? 'bg-ink text-white hover:bg-brand-deep'
+                    : 'border border-ink bg-canvas text-ink hover:bg-ink hover:text-white'"
+              >
+                {{ plan.cta }}
               </button>
             </div>
           </article>
         </div>
+
+        <!-- Optional WordPress Editor Content -->
+        <div v-if="wpExtraContent" class="mt-12 rounded-[1.5rem] border border-border bg-canvas p-6 sm:p-10">
+          <div class="wp-content" v-html="wpExtraContent" />
+        </div>
       </div>
     </section>
 
-    <!-- Accessible Responsive Comparison Table (@container + sticky headers) -->
+    <!-- Accessible Responsive Comparison Table -->
     <section class="qn-directory-bg border-y border-border py-16 sm:py-20" aria-labelledby="pricing-table-caption">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div class="mb-8 max-w-2xl">
@@ -150,54 +236,14 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Bảng giá', 
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">Thiết kế giao diện UI/UX</th>
-                <td>Tùy chỉnh từ cấu trúc chuẩn</td>
-                <td class="font-semibold text-ink">Thiết kế riêng theo nhận diện</td>
-                <td>Thiết kế độc quyền + Prototype</td>
-              </tr>
-              <tr>
-                <th scope="row">Tương thích Responsive</th>
-                <td>Mobile, Tablet &amp; Desktop</td>
-                <td class="font-semibold text-ink">Tối ưu UX riêng cho Mobile</td>
-                <td>Đa thiết bị &amp; PWA nếu cần</td>
-              </tr>
-              <tr>
-                <th scope="row">Tối ưu SEO On-page</th>
-                <td>Chuẩn thẻ Meta, Sitemap</td>
-                <td class="font-semibold text-ink">SEO chuyên sâu + Schema JSON-LD</td>
-                <td>Kiến trúc SEO đa ngôn ngữ</td>
-              </tr>
-              <tr>
-                <th scope="row">Tốc độ &amp; Bảo mật SSL</th>
-                <td>SSL miễn phí + tối ưu ảnh</td>
-                <td class="font-semibold text-ink">Tối ưu Core Web Vitals + SSL</td>
-                <td>Hạ tầng riêng + WAF / CDN</td>
-              </tr>
-              <tr>
-                <th scope="row">Quản trị nội dung</th>
-                <td>Trang quản trị tiếng Việt</td>
-                <td class="font-semibold text-ink">Quản trị linh hoạt + phân quyền</td>
-                <td>Dashboard nghiệp vụ chuyên biệt</td>
-              </tr>
-              <tr>
-                <th scope="row">Tích hợp kênh bán &amp; đo lường</th>
-                <td>Zalo, Hotline, Messenger</td>
-                <td class="font-semibold text-ink">GA4, Search Console, Pixel Ads</td>
-                <td>API thanh toán, vận chuyển, CRM</td>
-              </tr>
-              <tr>
-                <th scope="row">Thời gian bàn giao dự kiến</th>
-                <td class="tabular-nums">7 – 10 ngày làm việc</td>
-                <td class="tabular-nums font-semibold text-ink">10 – 15 ngày làm việc</td>
-                <td>Theo lộ trình từng giai đoạn</td>
-              </tr>
-              <tr>
-                <th scope="row">Bảo hành &amp; Hỗ trợ kỹ thuật</th>
-                <td>Hỗ trợ 24/7, bảo hành 12 tháng</td>
-                <td class="font-semibold text-ink">Bảo trì định kỳ + hỗ trợ 24/7</td>
-                <td>Cam kết SLA dài hạn</td>
-              </tr>
+              <tr><th scope="row">Thiết kế giao diện UI/UX</th><td>Tùy chỉnh từ cấu trúc chuẩn</td><td class="font-semibold text-ink">Thiết kế riêng theo nhận diện</td><td>Thiết kế độc quyền + Prototype</td></tr>
+              <tr><th scope="row">Tương thích Responsive</th><td>Mobile, Tablet &amp; Desktop</td><td class="font-semibold text-ink">Tối ưu UX riêng cho Mobile</td><td>Đa thiết bị &amp; PWA nếu cần</td></tr>
+              <tr><th scope="row">Tối ưu SEO On-page</th><td>Chuẩn thẻ Meta, Sitemap</td><td class="font-semibold text-ink">SEO chuyên sâu + Schema JSON-LD</td><td>Kiến trúc SEO đa ngôn ngữ</td></tr>
+              <tr><th scope="row">Tốc độ &amp; Bảo mật SSL</th><td>SSL miễn phí + tối ưu ảnh</td><td class="font-semibold text-ink">Tối ưu Core Web Vitals + SSL</td><td>Hạ tầng riêng + WAF / CDN</td></tr>
+              <tr><th scope="row">Quản trị nội dung</th><td>Trang quản trị tiếng Việt</td><td class="font-semibold text-ink">Quản trị linh hoạt + phân quyền</td><td>Dashboard nghiệp vụ chuyên biệt</td></tr>
+              <tr><th scope="row">Tích hợp kênh bán &amp; đo lường</th><td>Zalo, Hotline, Messenger</td><td class="font-semibold text-ink">GA4, Search Console, Pixel Ads</td><td>API thanh toán, vận chuyển, CRM</td></tr>
+              <tr><th scope="row">Thời gian bàn giao dự kiến</th><td class="tabular-nums">7 – 10 ngày làm việc</td><td class="tabular-nums font-semibold text-ink">10 – 15 ngày làm việc</td><td>Theo lộ trình từng giai đoạn</td></tr>
+              <tr><th scope="row">Bảo hành &amp; Hỗ trợ kỹ thuật</th><td>Hỗ trợ 24/7, bảo hành 12 tháng</td><td class="font-semibold text-ink">Bảo trì định kỳ + hỗ trợ 24/7</td><td>Cam kết SLA dài hạn</td></tr>
             </tbody>
           </table>
         </div>

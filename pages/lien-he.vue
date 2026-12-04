@@ -1,20 +1,81 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useWpApi } from '~/composables/useWpApi'
+import { useYoastSeo } from '~/composables/useYoastSeo'
+import { useConfigStore } from '~/stores/config'
 import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
 
+const api = useWpApi()
+const store = useConfigStore()
 const pageRoot = ref<HTMLElement | null>(null)
 useQnsoftInteractions(pageRoot)
 
-usePageSeo({
-  title: 'Liên hệ tư vấn thiết kế Website & Web App | QNSOFT',
-  description: 'Liên hệ Công ty TNHH Công nghệ QNSOFT tại 182 Hai Bà Trưng, Quy Nhơn. Tư vấn báo giá miễn phí 24/7 qua Hotline/Zalo: 0902 599 444.',
+const { data: page } = await useAsyncData('page-lien-he', () =>
+  api.getSingle('lien-he', 'page')
+)
+
+const scf = computed<Record<string, any>>(() => (page.value?.scf as any) || {})
+
+const contactBadge = computed(() => scf.value.contact_badge || 'Kết nối trực tiếp với QNSOFT')
+const heroTitle = computed(() => scf.value.contact_hero_title || 'Trao đổi trực tiếp về dự án của bạn.')
+const heroSubtitle = computed(
+  () =>
+    scf.value.contact_hero_subtitle ||
+    toPlainText(page.value?.excerpt) ||
+    'Đội ngũ tư vấn tại TP. Quy Nhơn luôn sẵn sàng lắng nghe nhu cầu, phân tích giải pháp và gửi báo giá chi tiết hoàn toàn miễn phí.'
+)
+
+const companyName = computed(
+  () => scf.value.contact_company_name || store.config?.contact?.company_name || 'CÔNG TY TNHH CÔNG NGHỆ QNSOFT'
+)
+const taxId = computed(
+  () => scf.value.contact_tax_id || (store.config?.contact as any)?.tax_id || '4101597485'
+)
+const address = computed(
+  () => scf.value.contact_address || store.config?.contact?.address || '182 Hai Bà Trưng, TP. Quy Nhơn, Tỉnh Bình Định'
+)
+const hotline = computed(
+  () => scf.value.contact_hotline || store.config?.contact?.hotline || '0902 599 444'
+)
+const hotlineDigits = computed(() => hotline.value.replace(/\s+/g, ''))
+const email = computed(
+  () => scf.value.contact_email || store.config?.contact?.email || 'info@thietkewebquynhon.com'
+)
+const workingHours = computed(
+  () =>
+    scf.value.contact_working_hours ||
+    store.config?.contact?.working_hours ||
+    'Thứ 2 – Thứ 7: 08:00 – 17:30 · Hỗ trợ kỹ thuật 24/7 qua Hotline/Zalo'
+)
+const nationwideTitle = computed(() => scf.value.contact_nationwide_title || 'Hỗ trợ khách hàng toàn quốc')
+const nationwideDesc = computed(
+  () =>
+    scf.value.contact_nationwide_desc ||
+    'Khách hàng ngoài tỉnh Bình Định có thể làm việc linh hoạt qua Google Meet, Zalo và ký hợp đồng trực tuyến theo quy trình chuẩn hóa của QNSOFT.'
+)
+
+const wpExtraContent = computed(() => {
+  const html = extractRawHtml(page.value?.content)
+  return toPlainText(html).length > 0 ? html : ''
 })
-useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Liên hệ', path: '/lien-he' }])
+
+useYoastSeo(
+  () => page.value?.yoast_head_json,
+  () => ({
+    title: 'Liên hệ tư vấn thiết kế Website & Web App | QNSOFT',
+    description:
+      'Liên hệ Công ty TNHH Công nghệ QNSOFT tại 182 Hai Bà Trưng, Quy Nhơn. Tư vấn báo giá miễn phí 24/7 qua Hotline/Zalo: 0902 599 444.',
+  })
+)
+useBreadcrumbSchema([
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Liên hệ', path: '/lien-he' },
+])
 </script>
 
 <template>
   <div ref="pageRoot">
-<section class="qn-page-hero border-b border-border pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <section class="qn-page-hero border-b border-border pt-8 pb-12 sm:pt-12 sm:pb-16">
       <div class="qn-atmosphere" aria-hidden="true">
         <div class="qn-glow qn-glow-a"></div>
         <div class="qn-glow qn-glow-b"></div>
@@ -29,15 +90,15 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Liên hệ', p
             <li aria-current="page" class="font-semibold text-ink">Liên hệ</li>
           </ol>
         </nav>
-        
+
         <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Kết nối trực tiếp với QNSOFT</p>
-          <h1 class="mt-3 text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink">Trao đổi trực tiếp về <span class="text-brand-deep">dự án của bạn.</span></h1>
-          <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">Đội ngũ tư vấn tại TP. Quy Nhơn luôn sẵn sàng lắng nghe nhu cầu, phân tích giải pháp và gửi báo giá chi tiết hoàn toàn miễn phí.</p>
-          
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep" v-html="toInlineHtml(contactBadge)" />
+          <h1 class="mt-3 text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink" v-html="toInlineHtml(heroTitle)" />
+          <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]" v-html="toInlineHtml(heroSubtitle)" />
         </div>
       </div>
     </section>
+
     <section class="qn-journey-bg py-14 sm:py-20" aria-labelledby="contact-grid-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <h2 id="contact-grid-heading" class="sr-only">Thông tin liên hệ và biểu mẫu tư vấn</h2>
@@ -47,37 +108,39 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Liên hệ', p
           <div class="space-y-5 lg:col-span-5">
             <div class="qn-glass-card rounded-[1.5rem] border border-white/90 p-6 sm:p-7">
               <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Văn phòng giao dịch</p>
-              <h3 class="mt-2 text-xl font-bold text-ink">CÔNG TY TNHH CÔNG NGHỆ QNSOFT</h3>
+              <h3 class="mt-2 text-xl font-bold text-ink">{{ companyName }}</h3>
 
               <dl class="mt-5 space-y-4 border-t border-border pt-5 text-sm">
                 <div>
                   <dt class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Địa chỉ trụ sở</dt>
-                  <dd class="mt-1 font-medium text-ink">182 Hai Bà Trưng, TP. Quy Nhơn, Tỉnh Bình Định</dd>
+                  <dd class="mt-1 font-medium text-ink">{{ address }}</dd>
                 </div>
                 <div>
                   <dt class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Mã số thuế</dt>
-                  <dd class="mt-1 tabular-nums font-medium text-ink">4101597485</dd>
+                  <dd class="mt-1 tabular-nums font-medium text-ink">{{ taxId }}</dd>
                 </div>
                 <div>
                   <dt class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Hotline / Zalo hỗ trợ 24/7</dt>
-                  <dd class="mt-1"><a href="tel:0902599444" class="tabular-nums text-lg font-bold text-brand-deep hover:underline">0902 599 444</a></dd>
+                  <dd class="mt-1">
+                    <a :href="`tel:${hotlineDigits}`" class="tabular-nums text-lg font-bold text-brand-deep hover:underline">{{ hotline }}</a>
+                  </dd>
                 </div>
                 <div>
                   <dt class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Email công việc</dt>
-                  <dd class="mt-1"><a href="mailto:info@thietkewebquynhon.com" class="font-medium text-ink hover:text-brand-deep hover:underline">info@thietkewebquynhon.com</a></dd>
+                  <dd class="mt-1">
+                    <a :href="`mailto:${email}`" class="font-medium text-ink hover:text-brand-deep hover:underline">{{ email }}</a>
+                  </dd>
                 </div>
                 <div>
                   <dt class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Thời gian làm việc</dt>
-                  <dd class="mt-1 text-ink-muted">Thứ 2 – Thứ 7: 08:00 – 17:30 · Hỗ trợ kỹ thuật 24/7 qua Hotline/Zalo</dd>
+                  <dd class="mt-1 text-ink-muted">{{ workingHours }}</dd>
                 </div>
               </dl>
             </div>
 
             <div class="qn-bento-card-dark rounded-[1.5rem] border border-white/10 p-6 text-white">
-              <p class="text-xs font-semibold uppercase tracking-wider text-brand">Hỗ trợ khách hàng toàn quốc</p>
-              <p class="mt-2 text-sm leading-relaxed text-white/80">
-                Khách hàng ngoài tỉnh Bình Định có thể làm việc linh hoạt qua Google Meet, Zalo và ký hợp đồng trực tuyến theo quy trình chuẩn hóa của QNSOFT.
-              </p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand">{{ nationwideTitle }}</p>
+              <p class="mt-2 text-sm leading-relaxed text-white/80" v-html="toInlineHtml(nationwideDesc)" />
               <NuxtLink to="/chinh-sach/quy-trinh-trien-khai" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
                 Xem quy trình triển khai &rarr;
               </NuxtLink>
@@ -162,6 +225,11 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Liên hệ', p
               </div>
             </form>
           </div>
+        </div>
+
+        <!-- Optional WordPress Editor Content -->
+        <div v-if="wpExtraContent" class="mt-10 rounded-[1.5rem] border border-border bg-canvas p-6 sm:p-10">
+          <div class="wp-content" v-html="wpExtraContent" />
         </div>
       </div>
     </section>
