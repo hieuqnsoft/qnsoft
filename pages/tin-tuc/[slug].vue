@@ -28,18 +28,6 @@ if (!post.value) {
   });
 }
 
-const formatDate = (raw?: string) => {
-  if (!raw) return "12/05/2026";
-  if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) return raw;
-  const d = new Date(raw);
-  if (Number.isNaN(d.getTime())) return raw;
-  return d.toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-};
-
 const titleText = computed(
   () => toPlainText(post.value?.title) || "Bài viết QNSOFT",
 );
@@ -52,7 +40,7 @@ const contentHtml = computed(() => extractRawHtml(post.value?.content));
 const categoryHtml = computed(() =>
   toInlineHtml(post.value?.categories_detail?.[0]?.name || "Kiến thức Web"),
 );
-const formattedDate = computed(() => formatDate(post.value?.date));
+const formattedDate = computed(() => formatWpDate(post.value?.date, "12/05/2026"));
 const imageUrl = computed(
   () => post.value?.featured_image?.full || "/assets/projects/awafood.png",
 );
@@ -67,7 +55,7 @@ const relatedPosts = computed(() => {
       categoryHtml: toInlineHtml(
         p.categories_detail?.[0]?.name || "Kiến thức Web",
       ),
-      date: formatDate(p.date),
+      date: formatWpDate(p.date, "12/05/2026"),
     }));
 });
 

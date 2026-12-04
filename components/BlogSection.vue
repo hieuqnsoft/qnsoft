@@ -33,21 +33,13 @@ const fallbackArticles = [
   },
 ]
 
-const formatDate = (raw?: string) => {
-  if (!raw) return '12/05/2026'
-  if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) return raw
-  const d = new Date(raw)
-  if (Number.isNaN(d.getTime())) return raw
-  return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
-}
-
 const articles = computed(() => {
   if (props.posts && props.posts.length > 0) {
     return props.posts.slice(0, 3).map((p) => ({
       slug: p.slug,
       category: toInlineHtml(p.categories_detail?.[0]?.name || 'Kiến thức Web'),
-      date: formatDate(p.date),
-      datetime: p.date || '2026-05-12',
+      date: formatWpDate(p.date, '12/05/2026'),
+      datetime: toIsoDateString(p.date, '2026-05-12'),
       titleHtml: toInlineHtml(p.title),
       excerptHtml: toInlineHtml(p.excerpt),
     }))

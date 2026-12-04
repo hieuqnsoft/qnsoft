@@ -56,3 +56,52 @@ export function toInlineHtml(raw?: string | { rendered?: string } | null): strin
   }
   return str
 }
+
+/**
+ * Format WordPress date (ISO `YYYY-MM-DD...` or `D/M/YYYY`) reliably to `DD/MM/YYYY`
+ * without ever mis-parsing Vietnamese `D/M/YYYY` as US `MM/DD/YYYY`.
+ */
+export function formatWpDate(raw?: string | null, fallback = ''): string {
+  if (!raw) return fallback
+  const trimmed = String(raw).trim()
+
+  // 1. ISO 8601 / MySQL datetime: YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss or YYYY-MM-DD HH:mm:ss
+  const iso = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)
+  if (iso) {
+    const [, y, m, d] = iso
+    return `${d.padStart(2, '0')}/${m.padStart(2, '0')}/${y}`
+  }
+
+  // 2. Vietnamese D/M/YYYY or DD/MM/YYYY
+  const vn = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  if (vn) {
+    const [, d, m, y] = vn
+    return `${d.padStart(2, '0')}/${m.padStart(2, '0')}/${y}`
+  }
+
+  const parsed = new Date(trimmed)
+  if (Number.isNaN(parsed.getTime())) return trimmed
+  const dd = String(parsed.getDate()).padStart(2, '0')
+  const mm = String(parsed.getMonth() + 1).padStart(2, '0')
+  const yyyy = parsed.getFullYear()
+  return `${dd}/${mm}/${yyyy}`
+}
+
+/**
+ * Convert WordPress date to valid ISO `YYYY-MM-DD` for `<time datetime>` attributes.
+ */
+export function toIsoDateString(raw?: string | null, fallback = ''): string {
+  if (!raw) return fallback
+  const trimmed = String(raw).trim()
+  const iso = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)
+  if (iso) {
+    const [, y, m, d] = iso
+    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`
+  }
+  const vn = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  if (vn) {
+    const [, d, m, y] = vn
+    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`
+  }
+  return fallback
+}

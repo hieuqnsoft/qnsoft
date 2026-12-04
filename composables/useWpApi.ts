@@ -263,7 +263,7 @@ export const useWpApi = () => {
         return res.map(item => ({
           id: item.id,
           slug: item.slug,
-          date: item.date ? new Date(item.date).toLocaleDateString('vi-VN') : '',
+          date: item.date || '',
           title: item.title?.rendered || item.title || '',
           excerpt: item.excerpt?.rendered || item.excerpt || '',
           content: item.content?.rendered || item.content || '',

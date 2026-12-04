@@ -8,14 +8,6 @@ const { data: postsData } = await useAsyncData('all-posts-page', () => api.getPo
 
 const searchQuery = ref('')
 
-const formatDate = (raw?: string) => {
-  if (!raw) return '12/05/2026'
-  if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) return raw
-  const d = new Date(raw)
-  if (Number.isNaN(d.getTime())) return raw
-  return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
-}
-
 const normalizedPosts = computed(() => {
   return (postsData.value || []).map((p) => ({
     id: p.id,
@@ -26,8 +18,8 @@ const normalizedPosts = computed(() => {
     excerptHtml: toInlineHtml(p.excerpt),
     categoryText: toPlainText(p.categories_detail?.[0]?.name || 'Kiến thức Web'),
     categoryHtml: toInlineHtml(p.categories_detail?.[0]?.name || 'Kiến thức Web'),
-    date: formatDate(p.date),
-    datetime: p.date || '2026-05-12',
+    date: formatWpDate(p.date, '12/05/2026'),
+    datetime: toIsoDateString(p.date, '2026-05-12'),
     image: p.featured_image?.full || '/assets/projects/awafood.png',
   }))
 })
