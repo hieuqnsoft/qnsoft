@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{m as e}from"#entry";var t=e(`/assets/projects/awafood.png`),n=e(`/assets/projects/goldenlife.png`),r=e(`/assets/projects/daithanh.png`),i=e(`/assets/projects/ga-phu-quy.png`),a=e(`/assets/projects/csigarden.png`),o=e(`/assets/projects/tuyphuoc1.png`);export{n as a,r as i,a as n,t as o,i as r,o as t};
