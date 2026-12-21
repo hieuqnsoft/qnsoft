@@ -32,7 +32,7 @@ const titleText = computed(() => toPlainText(project.value?.title) || 'Dự án 
 const titleHtml = computed(() => toInlineHtml(project.value?.title) || 'Dự án QNSOFT')
 const excerptText = computed(() => toPlainText(project.value?.excerpt))
 const excerptHtml = computed(() => toInlineHtml(project.value?.excerpt))
-const contentHtml = computed(() => extractRawHtml(project.value?.content))
+const contentHtml = computed(() => optimizeWpHtml(extractRawHtml(project.value?.content)))
 const scf = computed<Record<string, any>>(() => (project.value?.scf as any) || {})
 const industryText = computed(() =>
   toPlainText(scf.value.industry_label || project.value?.categories_detail?.[0]?.name || 'Dự án số')
@@ -152,14 +152,18 @@ useArticleSchema(() =>
                   <span class="font-semibold text-brand-deep">Đã bàn giao</span>
                 </div>
                 <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
-                  <img
+                  <NuxtImg
                     :src="imageUrl"
                     :alt="`Ảnh giao diện dự án ${titleText} do QNSOFT thực hiện`"
                     width="1024"
                     height="1024"
+                    sizes="sm:100vw lg:820px"
+                    format="webp"
+                    quality="75"
+                    preload
                     fetchpriority="high"
                     class="h-full w-full object-cover object-center"
-                  >
+                  />
                 </div>
               </div>
             </div>
@@ -228,14 +232,18 @@ useArticleSchema(() =>
           >
             <NuxtLink :to="`/du-an/${rel.slug}`" class="block">
               <div class="aspect-[4/3] overflow-hidden bg-surface">
-                <img
+                <NuxtImg
                   :src="rel.image"
                   :alt="`Website ${rel.titleText}`"
                   width="900"
                   height="900"
+                  sizes="sm:85vw md:45vw lg:400px"
+                  format="webp"
+                  quality="75"
                   loading="lazy"
+                  decoding="async"
                   class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                >
+                />
               </div>
               <div class="p-5">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep" v-html="rel.categoryHtml" />

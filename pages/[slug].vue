@@ -27,7 +27,7 @@ const titleText = computed(() => toPlainText(page.value?.title) || 'Trang không
 const titleHtml = computed(() => toInlineHtml(page.value?.title) || 'Trang không tìm thấy')
 const excerptText = computed(() => toPlainText(page.value?.excerpt))
 const excerptHtml = computed(() => toInlineHtml(page.value?.excerpt))
-const contentHtml = computed(() => extractRawHtml(page.value?.content))
+const contentHtml = computed(() => optimizeWpHtml(extractRawHtml(page.value?.content)))
 const featuredImage = computed(() => page.value?.featured_image?.full || '')
 const hotlineDisplay = computed(() => store.config?.contact?.hotline || '0902 599 444')
 const hotlineDigits = computed(() => hotlineDisplay.value.replace(/\s+/g, ''))
@@ -116,15 +116,19 @@ useBreadcrumbSchema(() =>
               v-if="featuredImage"
               class="mb-8 overflow-hidden rounded-2xl border border-border bg-surface"
             >
-              <img
+              <NuxtImg
                 :src="featuredImage"
                 :alt="titleText"
                 width="1200"
                 height="675"
+                sizes="sm:100vw lg:820px"
+                format="webp"
+                quality="75"
+                preload
                 fetchpriority="high"
                 decoding="async"
                 class="aspect-[16/9] w-full object-cover object-center"
-              >
+              />
             </figure>
 
             <div

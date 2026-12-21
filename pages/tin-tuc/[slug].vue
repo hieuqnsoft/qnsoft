@@ -36,7 +36,7 @@ const titleHtml = computed(
 );
 const excerptText = computed(() => toPlainText(post.value?.excerpt));
 const excerptHtml = computed(() => toInlineHtml(post.value?.excerpt));
-const contentHtml = computed(() => extractRawHtml(post.value?.content));
+const contentHtml = computed(() => optimizeWpHtml(extractRawHtml(post.value?.content)));
 const categoryHtml = computed(() =>
   toInlineHtml(post.value?.categories_detail?.[0]?.name || "Kiến thức Web"),
 );
@@ -162,11 +162,15 @@ useArticleSchema(() =>
             <figure
               class="mb-8 overflow-hidden rounded-2xl border border-border bg-surface"
             >
-              <img
+              <NuxtImg
                 :src="imageUrl"
                 :alt="titleText"
                 width="1024"
-                height="1024"
+                height="576"
+                sizes="sm:100vw lg:820px"
+                format="webp"
+                quality="75"
+                preload
                 fetchpriority="high"
                 class="aspect-[16/9] w-full object-cover object-center"
               />

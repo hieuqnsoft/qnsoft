@@ -84,7 +84,7 @@ const faqs = computed(() => {
 })
 
 const wpExtraContent = computed(() => {
-  const html = extractRawHtml(page.value?.content)
+  const html = optimizeWpHtml(extractRawHtml(page.value?.content))
   return toPlainText(html).length > 0 ? html : ''
 })
 
@@ -292,14 +292,18 @@ useFaqSchema(() => faqs.value)
           >
             <NuxtLink :to="`/du-an/${prj.slug}`" class="block">
               <div class="aspect-[4/3] overflow-hidden bg-surface">
-                <img
+                <NuxtImg
                   :src="prj.image"
                   :alt="`Dự án ${prj.title}`"
                   width="900"
                   height="675"
+                  sizes="sm:85vw md:45vw lg:400px"
+                  format="webp"
+                  quality="75"
                   loading="lazy"
+                  decoding="async"
                   class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                >
+                />
               </div>
               <div class="p-5">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">{{ prj.category }}</span>

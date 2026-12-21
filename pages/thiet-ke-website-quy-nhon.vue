@@ -774,14 +774,12 @@ useFaqSchema([
                   <div
                     class="overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-2xl"
                   >
-                    <img
-                      src="/assets/projects/goldenlife.png"
+                    <NuxtImg src="/assets/projects/goldenlife.png"
                       alt="Website du lịch Quy Nhơn Golden Life Travel do QNSOFT thiết kế"
                       width="900"
                       height="900"
                       class="aspect-[4/3] w-full rounded-xl bg-[#f4f8f7] object-contain p-2"
-                      decoding="async"
-                    />
+                      decoding="async" format="webp" quality="75" sizes="sm:100vw lg:680px" loading="lazy" />
                   </div>
                 </div>
                 <div class="lg:col-span-6">
@@ -866,15 +864,13 @@ useFaqSchema([
                   <div
                     class="overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-2xl"
                   >
-                    <img
-                      src="/assets/projects/awafood.png"
+                    <NuxtImg src="/assets/projects/awafood.png"
                       alt="Website doanh nghiệp xuất khẩu Awafood JSC do QNSOFT thiết kế"
                       width="1024"
                       height="1024"
                       class="aspect-[4/3] w-full rounded-xl bg-[#f4f8f7] object-contain p-2"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" format="webp" quality="75" sizes="sm:100vw lg:680px" />
                   </div>
                 </div>
                 <div class="lg:col-span-6">
@@ -959,15 +955,13 @@ useFaqSchema([
                   <div
                     class="overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-2xl"
                   >
-                    <img
-                      src="/assets/projects/daithanh.png"
+                    <NuxtImg src="/assets/projects/daithanh.png"
                       alt="Website nội thất gỗ Đại Thành Furniture do QNSOFT thiết kế"
                       width="900"
                       height="900"
                       class="aspect-[4/3] w-full rounded-xl bg-[#f4f8f7] object-contain p-2"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" format="webp" quality="75" sizes="sm:100vw lg:680px" />
                   </div>
                 </div>
                 <div class="lg:col-span-6">
@@ -1052,15 +1046,13 @@ useFaqSchema([
                   <div
                     class="overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-2xl"
                   >
-                    <img
-                      src="/assets/projects/ga-phu-quy.png"
+                    <NuxtImg src="/assets/projects/ga-phu-quy.png"
                       alt="Website bán hàng ẩm thực Gà Phú Quý do QNSOFT thiết kế"
                       width="1024"
                       height="1024"
                       class="aspect-[4/3] w-full rounded-xl bg-[#f4f8f7] object-contain p-2"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" format="webp" quality="75" sizes="sm:100vw lg:680px" />
                   </div>
                 </div>
                 <div class="lg:col-span-6">
@@ -1145,15 +1137,13 @@ useFaqSchema([
                   <div
                     class="overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-2xl"
                   >
-                    <img
-                      src="/assets/projects/csigarden.png"
+                    <NuxtImg src="/assets/projects/csigarden.png"
                       alt="Website thương mại CSI Garden do QNSOFT thiết kế"
                       width="900"
                       height="900"
                       class="aspect-[4/3] w-full rounded-xl bg-[#f4f8f7] object-contain p-2"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" format="webp" quality="75" sizes="sm:100vw lg:680px" />
                   </div>
                 </div>
                 <div class="lg:col-span-6">
@@ -1238,15 +1228,13 @@ useFaqSchema([
                   <div
                     class="overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-2xl"
                   >
-                    <img
-                      src="/assets/projects/tuyphuoc1.png"
+                    <NuxtImg src="/assets/projects/tuyphuoc1.png"
                       alt="Cổng thông tin điện tử Trường THPT số 1 Tuy Phước do QNSOFT thiết kế"
                       width="900"
                       height="900"
                       class="aspect-[4/3] w-full rounded-xl bg-[#f4f8f7] object-contain p-2"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" format="webp" quality="75" sizes="sm:100vw lg:680px" />
                   </div>
                 </div>
                 <div class="lg:col-span-6">

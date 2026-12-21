@@ -55,7 +55,7 @@ const nationwideDesc = computed(
 )
 
 const wpExtraContent = computed(() => {
-  const html = extractRawHtml(page.value?.content)
+  const html = optimizeWpHtml(extractRawHtml(page.value?.content))
   return toPlainText(html).length > 0 ? html : ''
 })
 

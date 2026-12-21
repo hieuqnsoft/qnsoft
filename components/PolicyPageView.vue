@@ -27,7 +27,7 @@ const titleHtml = computed(() => toInlineHtml(page.value?.title) || props.defaul
 const titleText = computed(() => toPlainText(page.value?.title) || props.defaultTitle)
 const excerptHtml = computed(() => toInlineHtml(page.value?.excerpt) || props.defaultExcerpt)
 const wpContentHtml = computed(() => {
-  const html = extractRawHtml(page.value?.content)
+  const html = optimizeWpHtml(extractRawHtml(page.value?.content))
   return toPlainText(html).length > 0 ? html : ''
 })
 

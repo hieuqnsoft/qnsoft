@@ -138,14 +138,18 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Dự án', pat
           >
             <NuxtLink :to="`/du-an/${project.slug}`" class="block">
               <div class="aspect-[4/3] overflow-hidden bg-surface">
-                <img
+                <NuxtImg
                   :src="project.image"
                   :alt="`Website ${project.titleText}`"
                   width="900"
                   height="900"
+                  sizes="sm:100vw md:50vw lg:400px"
+                  format="webp"
+                  quality="75"
                   loading="lazy"
+                  decoding="async"
                   class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                >
+                />
               </div>
               <div class="p-5">
                 <span

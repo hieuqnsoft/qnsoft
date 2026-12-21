@@ -5,8 +5,29 @@ export default defineNuxtConfig({
   ssr: true, // Server-Side Rendering enabled
   modules: [
     '@nuxtjs/tailwindcss',
-    '@pinia/nuxt'
+    '@pinia/nuxt',
+    '@nuxt/image'
   ],
+  image: {
+    format: ['avif', 'webp'],
+    quality: 75,
+    domains: [
+      'cms.qnsoft.vn',
+      'qnsoft.vn',
+      'thietkewebquynhon.com',
+      'backend.test',
+      'images.unsplash.com',
+      'secure.gravatar.com'
+    ],
+    screens: {
+      xs: 320,
+      sm: 640,
+      md: 768,
+      lg: 1024,
+      xl: 1280,
+      xxl: 1536
+    }
+  },
   css: [
     '~/assets/css/main.css',
     '~/assets/css/qnsoft.css'

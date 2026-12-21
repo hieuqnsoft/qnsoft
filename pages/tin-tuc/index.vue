@@ -101,14 +101,18 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Tin tức', pa
           class="qn-glass-card group mb-10 grid grid-cols-1 overflow-hidden rounded-[1.75rem] border border-border lg:grid-cols-12"
         >
           <div class="aspect-[16/10] bg-surface lg:col-span-5 lg:aspect-auto">
-            <img
+            <NuxtImg
               :src="featuredPost.image"
               :alt="featuredPost.titleText"
               width="1024"
-              height="1024"
+              height="680"
+              sizes="sm:100vw lg:640px"
+              format="webp"
+              quality="75"
+              preload
               fetchpriority="high"
               class="h-full w-full object-cover object-center"
-            >
+            />
           </div>
           <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
             <div>

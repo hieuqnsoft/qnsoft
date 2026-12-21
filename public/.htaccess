@@ -25,7 +25,19 @@
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+
+# Ensure prerendered Nuxt IPX WebP/AVIF files (which retain original .png/.jpg suffix)
+# are served with accurate MIME type and immutable 1-year cache headers
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/_ipx/[^/]*f_webp" IPX_WEBP
+  SetEnvIf Request_URI "^/_ipx/[^/]*f_avif" IPX_AVIF
+  SetEnvIf Request_URI "^/_ipx/" IPX_ASSET
+  Header set Content-Type "image/webp" env=IPX_WEBP
+  Header set Content-Type "image/avif" env=IPX_AVIF
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IPX_ASSET
 </IfModule>
