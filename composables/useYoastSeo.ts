@@ -107,15 +107,11 @@ export const useYoastSeo = (
     const twitterDescription = yoast?.twitter_description || ogDescription
     const twitterImage = toAbsoluteUrl(yoast?.twitter_image || ogImage, siteUrl)
 
-    let robotsContent = fallback?.noindex
+    // Never inherit global CMS noindex (blog_public=0 on cms.qnsoft.vn) onto public frontend qnsoft.vn.
+    // Only apply noindex when explicitly requested (e.g. 404 pages).
+    const robotsContent = fallback?.noindex
       ? 'noindex, nofollow'
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-
-    if (!fallback?.noindex && yoast?.robots) {
-      const idx = typeof yoast.robots === 'object' && 'index' in yoast.robots ? yoast.robots.index : 'index'
-      const flw = typeof yoast.robots === 'object' && 'follow' in yoast.robots ? yoast.robots.follow : 'follow'
-      robotsContent = `${idx}, ${flw}`
-    }
 
     const schema = yoast?.schema ? rewriteSchemaDomain(yoast.schema, apiBase, siteUrl) : null
 
