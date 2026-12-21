@@ -29,6 +29,8 @@
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
 </IfModule>
 
 # Ensure prerendered Nuxt IPX WebP/AVIF files (which retain original .png/.jpg suffix)
@@ -37,7 +39,9 @@
   SetEnvIf Request_URI "^/_ipx/[^/]*f_webp" IPX_WEBP
   SetEnvIf Request_URI "^/_ipx/[^/]*f_avif" IPX_AVIF
   SetEnvIf Request_URI "^/_ipx/" IPX_ASSET
+  SetEnvIf Request_URI "^/(_fonts|_nuxt/fonts)/" FONT_ASSET
   Header set Content-Type "image/webp" env=IPX_WEBP
   Header set Content-Type "image/avif" env=IPX_AVIF
   Header set Cache-Control "public, max-age=31536000, immutable" env=IPX_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=FONT_ASSET
 </IfModule>

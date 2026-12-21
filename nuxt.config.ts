@@ -3,11 +3,31 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   ssr: true, // Server-Side Rendering enabled
+  features: {
+    inlineStyles: true
+  },
   modules: [
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
-    '@nuxt/image'
+    '@nuxt/image',
+    '@nuxt/fonts'
   ],
+  fonts: {
+    defaults: {
+      weights: [400, 500, 600, 700, 800],
+      styles: ['normal'],
+      subsets: ['vietnamese', 'latin']
+    },
+    families: [
+      {
+        name: 'Be Vietnam Pro',
+        provider: 'google',
+        weights: [400, 500, 600, 700, 800],
+        styles: ['normal'],
+        subsets: ['vietnamese', 'latin']
+      }
+    ]
+  },
   image: {
     format: ['avif', 'webp'],
     quality: 75,
@@ -48,10 +68,7 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'apple-touch-icon', href: '/favicon.svg' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap' }
+        { rel: 'apple-touch-icon', href: '/favicon.svg' }
       ]
     }
   },
