@@ -175,12 +175,12 @@ const activeDemo = computed(() => heroDemos.value[activeIndex.value] || heroDemo
                   Chi tiết &nearr;
                 </NuxtLink>
               </div>
-              <div class="aspect-[16/10] w-full overflow-hidden bg-surface">
+              <div class="aspect-[16/9] w-full overflow-hidden bg-surface">
                 <NuxtImg
                   :src="activeDemo.desktopImg"
                   :alt="activeDemo.desktopAlt"
-                  width="1024"
-                  height="1024"
+                  width="1672"
+                  height="941"
                   sizes="sm:100vw md:640px lg:720px"
                   format="webp"
                   quality="75"

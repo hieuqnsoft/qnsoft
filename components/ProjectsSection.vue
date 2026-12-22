@@ -182,12 +182,12 @@ const visibleProjects = computed(() => {
               class="group overflow-hidden rounded-2xl border border-border bg-canvas transition-shadow hover:shadow-lg"
             >
               <NuxtLink :to="`/du-an/${item.slug}`" class="block">
-                <div class="aspect-[4/3] overflow-hidden bg-surface">
+                <div class="aspect-[16/9] overflow-hidden bg-surface">
                   <NuxtImg
                     :src="item.image"
                     :alt="`Website ${item.titleText}`"
-                    width="900"
-                    height="900"
+                    width="1672"
+                    height="941"
                     sizes="sm:85vw md:45vw lg:400px"
                     format="webp"
                     quality="75"

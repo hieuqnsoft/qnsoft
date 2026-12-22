@@ -291,12 +291,12 @@ useFaqSchema(() => faqs.value)
             class="group overflow-hidden rounded-2xl border border-border bg-canvas transition-shadow hover:shadow-lg"
           >
             <NuxtLink :to="`/du-an/${prj.slug}`" class="block">
-              <div class="aspect-[4/3] overflow-hidden bg-surface">
+              <div class="aspect-[16/9] overflow-hidden bg-surface">
                 <NuxtImg
                   :src="prj.image"
                   :alt="`Dự án ${prj.title}`"
-                  width="900"
-                  height="675"
+                  width="1672"
+                  height="941"
                   sizes="sm:85vw md:45vw lg:400px"
                   format="webp"
                   quality="75"

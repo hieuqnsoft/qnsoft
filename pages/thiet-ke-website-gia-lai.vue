@@ -792,12 +792,12 @@ useFaqSchema(() => allFaqs.value);
                     Chi tiết &nearr;
                   </NuxtLink>
                 </div>
-                <div class="aspect-[16/10] w-full overflow-hidden bg-surface">
+                <div class="aspect-[16/9] w-full overflow-hidden bg-surface">
                   <NuxtImg
                     :src="activeDemo.image"
                     :alt="toPlainText(activeDemo.title)"
-                    width="1024"
-                    height="1024"
+                    width="1672"
+                    height="941"
                     sizes="sm:100vw md:640px lg:720px"
                     format="webp"
                     quality="75"
@@ -1084,12 +1084,12 @@ useFaqSchema(() => allFaqs.value);
             class="group overflow-hidden rounded-2xl border border-white/12 bg-white/[0.05] backdrop-blur-sm transition-all hover:border-brand/50"
           >
             <NuxtLink :to="`/du-an/${item.slug}`" class="block">
-              <div class="aspect-[4/3] overflow-hidden bg-white/5">
+              <div class="aspect-[16/9] overflow-hidden bg-white/5">
                 <NuxtImg
                   :src="item.image"
                   :alt="toPlainText(item.title)"
-                  width="900"
-                  height="900"
+                  width="1672"
+                  height="941"
                   sizes="sm:100vw md:50vw lg:400px"
                   format="webp"
                   quality="75"

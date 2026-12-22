@@ -151,12 +151,12 @@ useArticleSchema(() =>
                   <span>{{ domainDisplay }} · Thiết kế bởi QNSOFT</span>
                   <span class="font-semibold text-brand-deep">Đã bàn giao</span>
                 </div>
-                <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                <div class="aspect-[16/9] w-full overflow-hidden bg-surface">
                   <NuxtImg
                     :src="imageUrl"
                     :alt="`Ảnh giao diện dự án ${titleText} do QNSOFT thực hiện`"
-                    width="1024"
-                    height="1024"
+                    width="1672"
+                    height="941"
                     sizes="sm:100vw lg:820px"
                     format="webp"
                     quality="75"
@@ -231,12 +231,12 @@ useArticleSchema(() =>
             class="group overflow-hidden rounded-2xl border border-border bg-canvas transition-shadow hover:shadow-lg"
           >
             <NuxtLink :to="`/du-an/${rel.slug}`" class="block">
-              <div class="aspect-[4/3] overflow-hidden bg-surface">
+              <div class="aspect-[16/9] overflow-hidden bg-surface">
                 <NuxtImg
                   :src="rel.image"
                   :alt="`Website ${rel.titleText}`"
-                  width="900"
-                  height="900"
+                  width="1672"
+                  height="941"
                   sizes="sm:85vw md:45vw lg:400px"
                   format="webp"
                   quality="75"

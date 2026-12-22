@@ -399,8 +399,8 @@ useBreadcrumbSchema([
               <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 <article class="group overflow-hidden rounded-2xl border border-border bg-canvas">
                   <NuxtLink to="/du-an/awafood-jsc" class="block">
-                    <div class="aspect-[4/3] overflow-hidden bg-surface">
-                      <NuxtImg src="/assets/projects/awafood.png" alt="Dự án Awafood JSC" width="1024" height="1024" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
+                    <div class="aspect-[16/9] overflow-hidden bg-surface">
+                      <NuxtImg src="/assets/projects/awafood.png" alt="Dự án Awafood JSC" width="1672" height="941" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
                     </div>
                     <div class="p-4">
                       <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">Nông sản &amp; Xuất khẩu</p>
@@ -411,8 +411,8 @@ useBreadcrumbSchema([
 
                 <article class="group overflow-hidden rounded-2xl border border-border bg-canvas">
                   <NuxtLink to="/du-an/golden-life-travel" class="block">
-                    <div class="aspect-[4/3] overflow-hidden bg-surface">
-                      <NuxtImg src="/assets/projects/goldenlife.png" alt="Dự án Golden Life Travel" width="900" height="900" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
+                    <div class="aspect-[16/9] overflow-hidden bg-surface">
+                      <NuxtImg src="/assets/projects/goldenlife.png" alt="Dự án Golden Life Travel" width="1672" height="941" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
                     </div>
                     <div class="p-4">
                       <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">Du lịch &amp; Lữ hành</p>
@@ -423,8 +423,8 @@ useBreadcrumbSchema([
 
                 <article class="group overflow-hidden rounded-2xl border border-border bg-canvas">
                   <NuxtLink to="/du-an/dai-thanh-furniture" class="block">
-                    <div class="aspect-[4/3] overflow-hidden bg-surface">
-                      <NuxtImg src="/assets/projects/daithanh.png" alt="Dự án Đại Thành Furniture" width="900" height="900" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
+                    <div class="aspect-[16/9] overflow-hidden bg-surface">
+                      <NuxtImg src="/assets/projects/daithanh.png" alt="Dự án Đại Thành Furniture" width="1672" height="941" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
                     </div>
                     <div class="p-4">
                       <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">Nội thất gỗ xuất khẩu</p>
@@ -435,8 +435,8 @@ useBreadcrumbSchema([
 
                 <article class="group overflow-hidden rounded-2xl border border-border bg-canvas">
                   <NuxtLink to="/du-an/ga-phu-quy" class="block">
-                    <div class="aspect-[4/3] overflow-hidden bg-surface">
-                      <NuxtImg src="/assets/projects/ga-phu-quy.png" alt="Dự án Gà Phú Quý Đà Nẵng" width="1024" height="1024" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
+                    <div class="aspect-[16/9] overflow-hidden bg-surface">
+                      <NuxtImg src="/assets/projects/ga-phu-quy.png" alt="Dự án Gà Phú Quý Đà Nẵng" width="1672" height="941" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
                     </div>
                     <div class="p-4">
                       <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">Chuỗi F&amp;B Đà Nẵng</p>
@@ -447,8 +447,8 @@ useBreadcrumbSchema([
 
                 <article class="group overflow-hidden rounded-2xl border border-border bg-canvas">
                   <NuxtLink to="/du-an/csi-garden" class="block">
-                    <div class="aspect-[4/3] overflow-hidden bg-surface">
-                      <NuxtImg src="/assets/projects/csigarden.png" alt="Dự án Website CSI Garden" width="900" height="900" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
+                    <div class="aspect-[16/9] overflow-hidden bg-surface">
+                      <NuxtImg src="/assets/projects/csigarden.png" alt="Dự án Website CSI Garden" width="1672" height="941" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
                     </div>
                     <div class="p-4">
                       <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">Bất động sản &amp; Cảnh quan</p>
@@ -459,8 +459,8 @@ useBreadcrumbSchema([
 
                 <article class="group overflow-hidden rounded-2xl border border-border bg-canvas">
                   <NuxtLink to="/du-an/thpt-so-1-tuy-phuoc" class="block">
-                    <div class="aspect-[4/3] overflow-hidden bg-surface">
-                      <NuxtImg src="/assets/projects/tuyphuoc1.png" alt="Dự án Trường THPT số 1 Tuy Phước" width="900" height="900" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
+                    <div class="aspect-[16/9] overflow-hidden bg-surface">
+                      <NuxtImg src="/assets/projects/tuyphuoc1.png" alt="Dự án Trường THPT số 1 Tuy Phước" width="1672" height="941" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" format="webp" quality="75" sizes="sm:100vw md:50vw lg:400px" decoding="async" />
                     </div>
                     <div class="p-4">
                       <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">Giáo dục</p>

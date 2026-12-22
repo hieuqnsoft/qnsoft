@@ -137,12 +137,12 @@ useBreadcrumbSchema([{ name: 'Trang chủ', path: '/' }, { name: 'Dự án', pat
             class="group overflow-hidden rounded-2xl border border-border bg-canvas transition-shadow hover:shadow-lg"
           >
             <NuxtLink :to="`/du-an/${project.slug}`" class="block">
-              <div class="aspect-[4/3] overflow-hidden bg-surface">
+              <div class="aspect-[16/9] overflow-hidden bg-surface">
                 <NuxtImg
                   :src="project.image"
                   :alt="`Website ${project.titleText}`"
-                  width="900"
-                  height="900"
+                  width="1672"
+                  height="941"
                   sizes="sm:100vw md:50vw lg:400px"
                   format="webp"
                   quality="75"
