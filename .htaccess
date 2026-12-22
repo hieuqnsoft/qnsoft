@@ -1,0 +1,47 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Serve existing files & directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Serve prerendered Nuxt index.html for clean routes
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+  # Fallback to Nuxt 200.html / 404.html
+  RewriteCond %{DOCUMENT_ROOT}/404.html -f
+  RewriteRule ^ /404.html [L,R=404]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# Ensure prerendered Nuxt IPX WebP/AVIF files (which retain original .png/.jpg suffix)
+# are served with accurate MIME type and immutable 1-year cache headers
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/_ipx/[^/]*f_webp" IPX_WEBP
+  SetEnvIf Request_URI "^/_ipx/[^/]*f_avif" IPX_AVIF
+  SetEnvIf Request_URI "^/_ipx/" IPX_ASSET
+  SetEnvIf Request_URI "^/(_fonts|_nuxt/fonts)/" FONT_ASSET
+  Header set Content-Type "image/webp" env=IPX_WEBP
+  Header set Content-Type "image/avif" env=IPX_AVIF
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IPX_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=FONT_ASSET
+</IfModule>

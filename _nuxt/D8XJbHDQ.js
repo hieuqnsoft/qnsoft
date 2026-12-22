@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+function e(e,t){if(!e)return``;let n=typeof e==`string`?e:e.rendered||``;if(!n)return``;let r=0;return n.replace(/<img\b([^>]*?)(\s*\/?)>/gi,(e,n,i)=>{let a=r===0;r+=1;let o=n;return/\bloading\s*=/i.test(o)||(t?.eagerFirst&&a?o+=` loading="eager" fetchpriority="high"`:o+=` loading="lazy"`),/\bdecoding\s*=/i.test(o)||(o+=` decoding="async"`),/\balt\s*=/i.test(o)||(o+=` alt=""`),`<img${o}${i}>`})}export{e as t};
