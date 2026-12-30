@@ -50,7 +50,7 @@ export default defineEventHandler(async (event) => {
         phone,
         email,
         service: `Đăng ký ${category.label}: ${plan.name}`,
-        source: 'Website - Đăng ký Hosting iNET',
+        source: 'Website - Đăng ký Hosting',
         estimated_price: formatVND(grandTotal),
         selected_features: `Gói: ${category.label} - ${plan.name} (Plan ID: ${plan.planId}) | Thời hạn: ${effectiveMonths} tháng | Đơn giá: ${plan.formattedMonthly}/tháng`,
         note: `Mã đơn: ${orderId} | Tên miền gắn kèm: ${domain || 'Chưa có'} | Công ty: ${companyName || 'Chưa cung cấp'}${note ? ` | Ghi chú: ${note}` : ''}`

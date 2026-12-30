@@ -41,13 +41,13 @@ const filteredCatalog = computed(() => {
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
-            Bảng giá tên miền đại lý iNET
+            Bảng giá tên miền QNSOFT
           </p>
           <h2 id="domain-pricing-heading" class="mt-2 text-[clamp(1.65rem,2.5vw,2.25rem)] font-bold tracking-[-0.025em] text-ink">
             Biểu phí đăng ký &amp; gia hạn tên miền minh bạch.
           </h2>
           <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
-            Giá bán được đồng bộ trực tiếp từ hệ thống đại lý iNET DMS. Hỗ trợ thủ tục đăng ký chính chủ cá nhân, doanh nghiệp và xuất hóa đơn điện tử.
+            Biểu phí minh bạch, cập nhật liên tục. Hỗ trợ trọn gói thủ tục đăng ký chính chủ cá nhân, doanh nghiệp và xuất hóa đơn VAT điện tử.
           </p>
         </div>
 

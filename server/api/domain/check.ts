@@ -306,16 +306,16 @@ export default defineEventHandler(async (event) => {
 
   const primaryDomain = `${baseLabel}${requestedTld}`
 
-  // Check function with iNET & fallback
+  // Check function with live registry API & DNS fallback
   async function checkSingleDomain(d: string, ext: string) {
     const pricing = await getResellerDomainPrice(ext)
     let available = false
-    let source: 'inet' | 'doh' = 'inet'
+    let source: 'live' | 'doh' = 'live'
 
     const inetRes = await checkWithInet(d, inetToken)
     if (inetRes !== null) {
       available = inetRes.available
-      source = 'inet'
+      source = 'live'
     } else {
       available = await checkWithDoh(d)
       source = 'doh'

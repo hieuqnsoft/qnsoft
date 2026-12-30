@@ -203,7 +203,7 @@ const handleSubmit = async () => {
           <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-deep">
             <Globe v-if="selection.kind === 'domain'" class="h-3.5 w-3.5" aria-hidden="true" />
             <Server v-else class="h-3.5 w-3.5" aria-hidden="true" />
-            {{ selection.kind === 'domain' ? 'Đăng ký Tên miền chính chủ' : 'Đăng ký Hosting đại lý iNET' }}
+            {{ selection.kind === 'domain' ? 'Đăng ký Tên miền chính chủ' : 'Đăng ký Hosting tốc độ cao' }}
           </p>
           <h2 id="infra-order-title" class="mt-1 break-all text-xl font-extrabold text-ink">
             <template v-if="selection.kind === 'domain' && selection.domain">

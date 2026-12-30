@@ -18,7 +18,7 @@ import type { HostingCategoryItem, HostingPlanItem } from '~/types/inet'
 const props = defineProps<{
   categories: HostingCategoryItem[]
   totalPlans: number
-  source: 'inet' | 'fallback'
+  source: 'live' | 'fallback'
 }>()
 
 const emit = defineEmits<{
@@ -143,20 +143,20 @@ const selectFromSpecsModal = () => {
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div class="max-w-3xl">
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
-            Hạ tầng Hosting chính hãng · Đại lý iNET
+            Hạ tầng lưu trữ tốc độ cao · QNSOFT
           </p>
           <h2 id="hosting-packages-heading" class="mt-2 text-[clamp(1.7rem,2.7vw,2.45rem)] font-extrabold tracking-[-0.025em] text-ink">
-            Các gói Hosting đại lý đang cung cấp.
+            Các gói Hosting NVMe tại QNSOFT.
           </h2>
           <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-[0.96875rem]">
-            Toàn bộ {{ totalPlans }} gói Hosting dưới đây được đồng bộ giá bán trực tiếp từ hệ thống đại lý iNET DMS — ưu đãi hơn giá niêm yết gốc, tặng SSL miễn phí, sao lưu định kỳ và đội ngũ QNSOFT hỗ trợ cài đặt trọn gói.
+            Toàn bộ {{ totalPlans }} gói Hosting sử dụng hạ tầng Cloud NVMe tốc độ cao, tặng chứng chỉ SSL miễn phí, sao lưu định kỳ và đội ngũ kỹ sư QNSOFT hỗ trợ cài đặt trọn gói.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 lg:shrink-0">
           <span class="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-2xs">
             <ShieldCheck class="h-4 w-4 text-brand-deep" aria-hidden="true" />
-            <span>{{ source === 'inet' ? 'Giá đồng bộ trực tiếp iNET' : 'Bảng giá đại lý tiêu chuẩn' }}</span>
+            <span>Kích hoạt trong 15 phút · Hỗ trợ 24/7</span>
           </span>
         </div>
       </div>
@@ -372,7 +372,7 @@ const selectFromSpecsModal = () => {
               </li>
             </ul>
 
-            <!-- Gift Highlight (if provided by iNET) -->
+            <!-- Gift Highlight -->
             <div
               v-if="plan.gifts.length"
               class="mt-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
@@ -489,7 +489,7 @@ const selectFromSpecsModal = () => {
           v-if="inspectingPlan.plan.gifts.length"
           class="mt-4 rounded-xl border border-brand/30 bg-brand-soft/65 p-3.5 text-xs text-ink"
         >
-          <p class="font-bold text-brand-hover">Quà tặng đi kèm từ iNET:</p>
+          <p class="font-bold text-brand-hover">Ưu đãi &amp; quà tặng đi kèm:</p>
           <ul class="mt-1.5 list-disc space-y-1 pl-4">
             <li v-for="(gift, idx) in inspectingPlan.plan.gifts" :key="idx">{{ gift }}</li>
           </ul>

@@ -64,11 +64,9 @@ export interface ResellerHostingPlan {
   planId: number
   name: string
   type: string
-  codeMapping: string
   monthlyPrice: number
   renewMonthlyPrice: number
   originPrice: number
-  priceCostMonthly: number
   vat: number
   minReg: number
   maxReg: number
@@ -95,7 +93,7 @@ export interface ResellerHostingCategory {
 }
 
 export interface ResellerHostingCatalog {
-  source: 'inet' | 'fallback'
+  source: 'live' | 'fallback'
   syncedAt: string
   totalPlans: number
   categories: ResellerHostingCategory[]
@@ -226,7 +224,6 @@ export async function fetchResellerDomainPrices(): Promise<Record<string, Resell
 
           if (item.type === 'register') {
             result[tld].register = sellingPrice
-            result[tld].priceCost = Number(item.priceCost || 0)
           } else if (item.type === 'renew') {
             result[tld].renew = sellingPrice
           } else if (item.type === 'transfer') {
@@ -616,11 +613,16 @@ function parseHostingDataExtend(raw?: string | null): {
     for (const entry of parsed) {
       if (!entry || typeof entry !== 'object') continue
 
-      // Extract gifts
+      // Extract gifts (sanitizing any upstream brand reference)
       if (Array.isArray(entry.gift)) {
         for (const g of entry.gift) {
           if (g?.text) {
-            gifts.push(String(g.text).trim())
+            const cleanText = String(g.text)
+              .replace(/\biNET\b/gi, 'QNSOFT')
+              .trim()
+            if (cleanText) {
+              gifts.push(cleanText)
+            }
           }
         }
         continue
@@ -695,11 +697,9 @@ function buildFallbackHostingCatalog(nowIso: string): ResellerHostingCatalog {
       planId,
       name,
       type,
-      codeMapping: name,
       monthlyPrice,
       renewMonthlyPrice: monthlyPrice,
       originPrice,
-      priceCostMonthly: Math.round(monthlyPrice * 0.9),
       vat: 0,
       minReg: 3,
       maxReg: 60,
@@ -755,7 +755,7 @@ function buildFallbackHostingCatalog(nowIso: string): ResellerHostingCatalog {
 }
 
 /**
- * Fetch and parse all active hosting packages sold by the iNET reseller
+ * Fetch and parse all active hosting packages
  */
 export async function fetchResellerHostingPackages(): Promise<ResellerHostingCatalog> {
   const now = Date.now()
@@ -796,7 +796,7 @@ export async function fetchResellerHostingPackages(): Promise<ResellerHostingCat
           byPlanId.set(planId, existing)
         }
 
-        // Group active reseller plans by category (plan.type)
+        // Group active plans by category (plan.type)
         const grouped = new Map<string, ResellerHostingPlan[]>()
 
         for (const [planId, entry] of byPlanId.entries()) {
@@ -818,7 +818,6 @@ export async function fetchResellerHostingPackages(): Promise<ResellerHostingCat
 
           const renewMonthlyPrice = Number(entry.renew?.price || entry.renew?.priceCost || monthlyPrice)
           const originPrice = Number(plan.priceOrigin || 0)
-          const priceCostMonthly = Number(reg.priceCost || 0)
           const vat = Number(reg.vat ?? 0)
           const minReg = Number(plan.minReg || 3)
           const maxReg = Number(plan.maxReg || 60)
@@ -833,11 +832,9 @@ export async function fetchResellerHostingPackages(): Promise<ResellerHostingCat
             planId,
             name: String(plan.name || `Gói #${planId}`).trim(),
             type: planType,
-            codeMapping: String(plan.codeMapping || '').trim(),
             monthlyPrice,
             renewMonthlyPrice,
             originPrice,
-            priceCostMonthly,
             vat,
             minReg,
             maxReg,
@@ -865,7 +862,7 @@ export async function fetchResellerHostingPackages(): Promise<ResellerHostingCat
           // Sort plans by ascending monthly price
           plans.sort((a, b) => a.monthlyPrice - b.monthlyPrice)
 
-          // Ensure each category highlights one recommended plan if iNET didn't explicitly flag one
+          // Ensure each category highlights one recommended plan if none is flagged
           if (!plans.some(p => p.recommended) && plans.length >= 2) {
             const recIdx = plans.length >= 4 ? 1 : Math.floor(plans.length / 2)
             plans[recIdx].recommended = true
@@ -874,7 +871,7 @@ export async function fetchResellerHostingPackages(): Promise<ResellerHostingCat
           const meta = HOSTING_CATEGORY_META[planType] || {
             label: planType.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
             shortLabel: planType.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
-            tagline: 'Gói dịch vụ lưu trữ chính hãng đồng bộ từ hệ thống đại lý iNET.',
+            tagline: 'Gói dịch vụ lưu trữ tốc độ cao trên hạ tầng Cloud NVMe của QNSOFT.',
             order: 99,
           }
 
@@ -899,7 +896,7 @@ export async function fetchResellerHostingPackages(): Promise<ResellerHostingCat
         if (categories.length > 0) {
           const totalPlans = categories.reduce((sum, cat) => sum + cat.plans.length, 0)
           const catalog: ResellerHostingCatalog = {
-            source: 'inet',
+            source: 'live',
             syncedAt: nowIso,
             totalPlans,
             categories,

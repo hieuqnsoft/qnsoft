@@ -25,14 +25,14 @@ const [
   { data: hostingPricingData },
   { data: wpPage },
 ] = await Promise.all([
-  useAsyncData('inet-domain-pricing', () =>
+  useAsyncData('qnsoft-domain-pricing', () =>
     $fetch<{
       success: boolean
       quickTlds: QuickTldItem[]
       catalog: DomainCatalogItem[]
     }>('/api/domain/pricing')
   ),
-  useAsyncData('inet-hosting-pricing', () =>
+  useAsyncData('qnsoft-hosting-pricing', () =>
     $fetch<HostingPricingResponse>('/api/hosting/pricing')
   ),
   useAsyncData('service-page-hosting-ten-mien', () =>
@@ -47,16 +47,16 @@ const quickTlds = computed<QuickTldItem[]>(() => domainPricingData.value?.quickT
 const domainCatalog = computed<DomainCatalogItem[]>(() => domainPricingData.value?.catalog || [])
 const hostingCategories = computed<HostingCategoryItem[]>(() => hostingPricingData.value?.categories || [])
 const totalHostingPlans = computed<number>(() => hostingPricingData.value?.totalPlans || 0)
-const hostingSource = computed<'inet' | 'fallback'>(() => hostingPricingData.value?.source || 'fallback')
+const hostingSource = computed<'live' | 'fallback'>(() => hostingPricingData.value?.source || 'fallback')
 
 // Hero copy (preserves WP SCF overrides while defaulting to domain & hosting search focus)
-const badgeText = computed(() => scf.value.badge_text || 'Đại lý chính thức iNET · Hạ tầng NVMe')
+const badgeText = computed(() => scf.value.badge_text || 'Hạ tầng tốc độ cao · QNSOFT')
 const titlePrefix = computed(() => scf.value.title_prefix || 'Tra cứu Tên miền chính chủ &')
 const titleHighlight = computed(() => scf.value.title_highlight || 'Hosting NVMe tốc độ cao.')
 const subtitle = computed(
   () =>
     scf.value.solution ||
-    'Kiểm tra tên miền trực tiếp qua API iNET theo thời gian thực và lựa chọn các gói Cloud Hosting, WordPress, AMD NVMe với bảng giá đại lý minh bạch, tặng SSL và hỗ trợ kỹ thuật 24/7.'
+    'Tra cứu tên miền theo thời gian thực và lựa chọn các gói Cloud Hosting, WordPress, AMD NVMe tốc độ cao với bảng giá minh bạch, tặng SSL miễn phí và hỗ trợ kỹ thuật 24/7.'
 )
 
 const defaultHighlights = [
@@ -65,7 +65,7 @@ const defaultHighlights = [
     description: 'Tốc độ đọc ghi vượt trội giúp rút ngắn thời gian phản hồi máy chủ (TTFB) và tối ưu điểm Core Web Vitals.',
   },
   {
-    title: 'Đăng ký tên miền chính chủ iNET',
+    title: 'Đăng ký tên miền chính chủ',
     description: 'Hỗ trợ trọn gói hồ sơ đăng ký tên miền .vn, .com.vn, .com đứng tên cá nhân hoặc doanh nghiệp, xuất hóa đơn VAT đầy đủ.',
   },
   {
@@ -89,7 +89,7 @@ const highlights = computed(() => {
 })
 
 const defaultDeliverables = [
-  'Kiểm tra & đăng ký tên miền chính chủ qua hệ thống đại lý iNET',
+  'Kiểm tra & đăng ký tên miền chính chủ nhanh chóng, minh bạch',
   'Kích hoạt gói Hosting NVMe / WordPress / AMD trong 15 phút',
   'Cài đặt chứng chỉ bảo mật SSL (HTTPS) và cấu hình Cloudflare DNS miễn phí',
   'Chuyển toàn bộ dữ liệu website từ máy chủ cũ không gián đoạn hoạt động',
@@ -108,8 +108,8 @@ const deliverables = computed(() => {
 
 const defaultFaqs = [
   {
-    question: 'Giá tên miền và Hosting trên trang có phải giá chính thức đang bán không?',
-    answer: 'Có. Toàn bộ trạng thái tên miền, phí đăng ký/gia hạn và danh sách gói Hosting đều được kết nối và đồng bộ trực tiếp qua API đại lý chính thức của iNET (DMS), đảm bảo minh bạch và ưu đãi hơn giá bán lẻ niêm yết.',
+    question: 'Giá tên miền và Hosting trên trang có phải giá niêm yết chính thức không?',
+    answer: 'Có. Toàn bộ trạng thái tên miền, biểu phí đăng ký/gia hạn và danh sách gói Hosting đều được cập nhật tự động theo thời gian thực, công khai minh bạch và không phát sinh chi phí ẩn.',
   },
   {
     question: 'Đăng ký tên miền qua QNSOFT có đứng tên chính chủ doanh nghiệp không?',
@@ -175,9 +175,9 @@ const handleOpenConsult = (note?: string) => {
 useYoastSeo(
   () => wpPage.value?.yoast_head_json,
   () => ({
-    title: 'Tra cứu Tên miền & Bảng giá Hosting NVMe Đại lý iNET | QNSOFT',
+    title: 'Tra cứu Tên miền & Bảng giá Hosting NVMe Tốc Độ Cao | QNSOFT',
     description:
-      'Tra cứu tên miền trực tiếp qua API iNET theo thời gian thực. Bảng giá các gói Cloud Hosting NVMe, WordPress Hosting, AMD Hosting đại lý đang bán kèm SSL miễn phí & hỗ trợ 24/7.',
+      'Tra cứu tên miền theo thời gian thực. Bảng giá các gói Cloud Hosting NVMe, WordPress Hosting, AMD Hosting tốc độ cao tại QNSOFT kèm SSL miễn phí & hỗ trợ 24/7.',
     image: '/assets/projects/ga-phu-quy.png',
   })
 )
@@ -189,9 +189,9 @@ useBreadcrumbSchema([
 ])
 
 useServiceSchema({
-  name: 'Dịch vụ Tên miền & Hosting NVMe Đại lý iNET',
+  name: 'Dịch vụ Tên miền & Hosting NVMe Tốc Độ Cao',
   description:
-    'Tra cứu và đăng ký tên miền chính chủ qua API iNET; cung cấp Cloud Hosting NVMe, WordPress Hosting, AMD Hosting và Turbo Hosting tốc độ cao.',
+    'Tra cứu và đăng ký tên miền chính chủ; cung cấp Cloud Hosting NVMe, WordPress Hosting, AMD Hosting và Turbo Hosting tốc độ cao tại QNSOFT.',
 })
 
 useFaqSchema(() => faqs.value)
@@ -199,7 +199,7 @@ useFaqSchema(() => faqs.value)
 
 <template>
   <div ref="pageRoot">
-    <!-- 1. Hero + Live iNET Domain Search -->
+    <!-- 1. Hero + Live Domain Search -->
     <InfraDomainSearchSection
       ref="domainSearchRef"
       :quick-tlds="quickTlds"
@@ -214,7 +214,7 @@ useFaqSchema(() => faqs.value)
       @open-consult="handleOpenConsult"
     />
 
-    <!-- 2. Reseller Hosting Packages synced from iNET -->
+    <!-- 2. Hosting Packages Showcase -->
     <InfraHostingPackagesSection
       :categories="hostingCategories"
       :total-plans="totalHostingPlans"
@@ -223,7 +223,7 @@ useFaqSchema(() => faqs.value)
       @open-consult="handleOpenConsult"
     />
 
-    <!-- 3. Full Reseller Domain Pricing Catalog synced from iNET -->
+    <!-- 3. Full Domain Pricing Catalog -->
     <InfraDomainPricingCatalog
       v-if="domainCatalog.length"
       :catalog="domainCatalog"
@@ -276,7 +276,7 @@ useFaqSchema(() => faqs.value)
               <button
                 type="button"
                 class="flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep cursor-pointer"
-                @click="handleOpenConsult('Cần tư vấn đăng ký Tên miền & Hosting iNET')"
+                @click="handleOpenConsult('Cần tư vấn đăng ký Tên miền & Hosting')"
               >
                 Tư vấn miễn phí · Hotline {{ hotline }}
               </button>
@@ -298,7 +298,7 @@ useFaqSchema(() => faqs.value)
           Giải đáp câu hỏi
         </p>
         <h2 id="infra-faq-heading" class="mt-2 text-[clamp(1.5rem,2.4vw,2rem)] font-bold text-ink">
-          Câu hỏi thường gặp về Tên miền &amp; Hosting iNET
+          Câu hỏi thường gặp về Tên miền &amp; Hosting
         </h2>
         <div class="mt-7 grid grid-cols-1 gap-3.5 lg:grid-cols-2 lg:items-start">
           <details

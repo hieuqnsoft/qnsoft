@@ -254,7 +254,7 @@ defineExpose({
           {{ searchError }}
         </p>
 
-        <!-- Quick TLD Price Strip (Live iNET Reseller Prices) -->
+        <!-- Quick TLD Price Strip -->
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
           <button
             v-for="item in quickTlds"
@@ -279,7 +279,7 @@ defineExpose({
         <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-muted">
           <span class="inline-flex items-center gap-1.5">
             <ShieldCheck class="h-4 w-4 text-brand-deep" aria-hidden="true" />
-            Kết nối trực tiếp API đại lý iNET
+            Tra cứu trạng thái tên miền thời gian thực
           </span>
           <span class="inline-flex items-center gap-1.5">
             <Globe class="h-4 w-4 text-brand-deep" aria-hidden="true" />
@@ -289,7 +289,7 @@ defineExpose({
             href="#goi-hosting"
             class="inline-flex items-center gap-1 font-semibold text-brand-deep hover:underline"
           >
-            Xem {{ totalHostingPlans }} gói Hosting đại lý đang bán
+            Xem {{ totalHostingPlans }} gói Hosting tốc độ cao
             <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -350,7 +350,7 @@ defineExpose({
                   Đã được đăng ký
                 </span>
                 <span class="text-xs text-ink-muted">
-                  {{ result.primary.source === 'inet' ? 'Kiểm tra trực tiếp qua iNET' : 'Kiểm tra DNS thời gian thực' }}
+                  Kiểm tra trạng thái thời gian thực
                 </span>
               </div>
 

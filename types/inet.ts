@@ -41,7 +41,7 @@ export interface DomainCheckItem {
   name: string
   extension: string
   available: boolean
-  source: 'inet' | 'doh' | 'system'
+  source: 'live' | 'doh' | 'system'
   pricing: DomainPricingFee
 }
 
@@ -101,11 +101,9 @@ export interface HostingPlanItem {
   planId: number
   name: string
   type: string
-  codeMapping: string
   monthlyPrice: number
   renewMonthlyPrice: number
   originPrice: number
-  priceCostMonthly: number
   vat: number
   minReg: number
   maxReg: number
@@ -133,7 +131,7 @@ export interface HostingCategoryItem {
 
 export interface HostingPricingResponse {
   success: boolean
-  source: 'inet' | 'fallback'
+  source: 'live' | 'fallback'
   syncedAt: string
   totalPlans: number
   categories: HostingCategoryItem[]
