@@ -2002,3 +2002,18 @@ dialog.consult-dialog::backdrop {
     display: none;
   }
 }
+
+/* Mobile Bottom-Sheet presentation for native <dialog> modals (< 640px) */
+@media (max-width: 639px) {
+  dialog.consult-dialog.qn-sheet-dialog {
+    margin: auto 0 0 0;
+    inline-size: 100dvw !important;
+    max-inline-size: 100dvw;
+    max-block-size: 90dvh;
+    border-radius: 1.5rem 1.5rem 0 0;
+    border-bottom: 0;
+    border-inline: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+

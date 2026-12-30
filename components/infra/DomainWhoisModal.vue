@@ -67,19 +67,19 @@ const onBackdropClick = (event: MouseEvent) => {
   <dialog
     ref="dialogRef"
     id="whois-dialog"
-    class="consult-dialog"
+    class="consult-dialog qn-sheet-dialog"
     style="inline-size: min(94dvw, 38rem);"
     aria-labelledby="whois-dialog-title"
     @cancel.prevent="emit('close')"
     @click="onBackdropClick"
   >
-    <div class="p-6 sm:p-7">
-      <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
+    <div class="p-5 sm:p-7">
+      <div class="sticky top-0 z-10 -mx-5 -mt-5 flex items-start justify-between gap-4 border-b border-border bg-canvas px-5 pt-5 pb-4 sm:static sm:m-0 sm:bg-transparent sm:p-0 sm:pb-4">
         <div class="min-w-0">
-          <p class="text-xs font-semibold uppercase tracking-wider text-brand-deep">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep sm:text-xs">
             Tra cứu thông tin chủ sở hữu (WHOIS)
           </p>
-          <h2 id="whois-dialog-title" class="mt-1 break-all text-xl font-bold text-ink">
+          <h2 id="whois-dialog-title" class="mt-1 break-all text-lg font-bold text-ink sm:text-xl">
             {{ domain || 'Tên miền' }}
           </h2>
         </div>

@@ -30,14 +30,26 @@ const activeType = ref<string>(props.categories[0]?.type || 'cloud-hosting')
 const selectedMonths = ref<number>(12)
 const inspectingPlan = ref<{ category: HostingCategoryItem; plan: HostingPlanItem } | null>(null)
 const specsDialogRef = ref<HTMLDialogElement | null>(null)
+const cardsDeckRef = ref<HTMLElement | null>(null)
 
 const billingTerms = [
-  { months: 3, label: '3 tháng' },
-  { months: 6, label: '6 tháng' },
-  { months: 12, label: '12 tháng', note: 'Phổ biến' },
-  { months: 24, label: '24 tháng' },
-  { months: 36, label: '36 tháng' },
+  { months: 3, label: '3 tháng', shortLabel: '3T' },
+  { months: 6, label: '6 tháng', shortLabel: '6T' },
+  { months: 12, label: '12 tháng', shortLabel: '12T', note: 'Phổ biến' },
+  { months: 24, label: '24 tháng', shortLabel: '24T' },
+  { months: 36, label: '36 tháng', shortLabel: '36T' },
 ]
+
+const selectCategory = (type: string, event?: MouseEvent) => {
+  activeType.value = type
+  if (cardsDeckRef.value) {
+    cardsDeckRef.value.scrollTo({ left: 0, behavior: 'smooth' })
+  }
+  const el = event?.currentTarget as HTMLElement | null
+  if (el && window.innerWidth < 768) {
+    el.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' })
+  }
+}
 
 watch(
   () => props.categories,
@@ -137,23 +149,23 @@ const selectFromSpecsModal = () => {
 </script>
 
 <template>
-  <section id="goi-hosting" class="qn-bento-section py-16 sm:py-20" aria-labelledby="hosting-packages-heading">
+  <section id="goi-hosting" class="qn-bento-section py-12 sm:py-20" aria-labelledby="hosting-packages-heading">
     <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
       <!-- Section Heading -->
-      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
         <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-deep sm:text-xs">
             Hạ tầng lưu trữ tốc độ cao · QNSOFT
           </p>
-          <h2 id="hosting-packages-heading" class="mt-2 text-[clamp(1.7rem,2.7vw,2.45rem)] font-extrabold tracking-[-0.025em] text-ink">
+          <h2 id="hosting-packages-heading" class="mt-2 text-[clamp(1.55rem,2.7vw,2.45rem)] font-extrabold tracking-[-0.025em] text-ink">
             Các gói Hosting NVMe tại QNSOFT.
           </h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-[0.96875rem]">
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:mt-2.5 sm:text-[0.96875rem]">
             Toàn bộ {{ totalPlans }} gói Hosting sử dụng hạ tầng Cloud NVMe tốc độ cao, tặng chứng chỉ SSL miễn phí, sao lưu định kỳ và đội ngũ kỹ sư QNSOFT hỗ trợ cài đặt trọn gói.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 lg:shrink-0">
+        <div class="hidden flex-wrap items-center gap-2 sm:flex lg:shrink-0">
           <span class="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-2xs">
             <ShieldCheck class="h-4 w-4 text-brand-deep" aria-hidden="true" />
             <span>Kích hoạt trong 15 phút · Hỗ trợ 24/7</span>
@@ -161,10 +173,10 @@ const selectFromSpecsModal = () => {
         </div>
       </div>
 
-      <!-- Category Tabs Bar -->
-      <div class="mt-8">
+      <!-- Category Tabs Bar (1-row horizontal scroll-snap on mobile, clean wrap on md+) -->
+      <div class="mt-5 sm:mt-8">
         <div
-          class="flex flex-wrap items-center gap-2"
+          class="-mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto px-4 pb-1 qn-no-scrollbar md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
           role="tablist"
           aria-label="Danh mục gói Hosting"
         >
@@ -175,11 +187,11 @@ const selectFromSpecsModal = () => {
             type="button"
             role="tab"
             :aria-selected="activeCategory?.type === cat.type"
-            class="inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-bold transition-all cursor-pointer sm:text-sm"
+            class="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer sm:px-4 sm:py-2.5 sm:text-sm"
             :class="activeCategory?.type === cat.type
               ? 'border-ink bg-ink text-white shadow-sm'
               : 'border-border bg-white/95 text-ink hover:border-brand/60 hover:bg-brand-soft/40'"
-            @click="activeType = cat.type"
+            @click="selectCategory(cat.type, $event)"
           >
             <span>{{ cat.shortLabel }}</span>
             <span
@@ -197,11 +209,11 @@ const selectFromSpecsModal = () => {
       <!-- Active Category Summary + Billing Cycle Switcher -->
       <div
         v-if="activeCategory"
-        class="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface/65 p-4 sm:p-5 lg:flex-row lg:items-center"
+        class="mt-4 flex flex-col justify-between gap-3.5 rounded-2xl border border-border bg-surface/65 p-4 sm:mt-5 sm:gap-4 sm:p-5 lg:flex-row lg:items-center"
       >
         <div class="max-w-2xl">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h3 class="text-lg font-extrabold text-ink">{{ activeCategory.label }}</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base font-extrabold text-ink sm:text-lg">{{ activeCategory.label }}</h3>
             <span
               v-if="activeCategory.badge"
               class="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11px] font-bold text-brand-hover"
@@ -217,32 +229,47 @@ const selectFromSpecsModal = () => {
           </p>
         </div>
 
-        <!-- Billing Cycle Switcher -->
-        <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-white p-1.5 lg:shrink-0" role="group" aria-label="Chọn chu kỳ thanh toán">
+        <!-- Billing Cycle Switcher (balanced 5-col segmented bar on mobile) -->
+        <div
+          class="grid w-full grid-cols-5 gap-1 rounded-xl border border-border bg-white p-1 sm:inline-flex sm:w-auto sm:gap-1.5 sm:p-1.5 lg:shrink-0"
+          role="group"
+          aria-label="Chọn chu kỳ thanh toán"
+        >
           <button
             v-for="term in billingTerms"
             :key="term.months"
             type="button"
-            class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+            class="min-h-9 rounded-lg px-2 py-1.5 text-center text-xs font-bold whitespace-nowrap transition-colors cursor-pointer sm:px-3"
             :class="selectedMonths === term.months
-              ? 'bg-brand-deep text-white'
+              ? 'bg-brand-deep text-white shadow-2xs'
               : 'text-ink-muted hover:bg-surface hover:text-ink'"
             @click="selectedMonths = term.months"
           >
-            {{ term.label }}
+            <span class="sm:hidden">{{ term.shortLabel }}</span>
+            <span class="hidden sm:inline">{{ term.label }}</span>
           </button>
         </div>
       </div>
 
-      <!-- Hosting Plan Cards Grid -->
+      <!-- Mobile Swipe Cue -->
+      <div
+        v-if="activeCategory && activeCategory.plans.length > 1"
+        class="mt-4 flex items-center justify-between text-xs text-ink-muted md:hidden"
+      >
+        <span>Vuốt ngang để so sánh <strong class="tabular-nums text-ink">{{ activeCategory.plans.length }}</strong> gói {{ activeCategory.shortLabel }}</span>
+        <span class="font-semibold text-brand-deep">Vuốt &rarr;</span>
+      </div>
+
+      <!-- Hosting Plan Cards Grid (Horizontal snap deck on mobile, 2/3-col grid on md+/lg+) -->
       <div
         v-if="activeCategory"
-        class="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        ref="cardsDeckRef"
+        class="mt-3 grid grid-cols-1 gap-6 md:mt-7 md:grid-cols-2 lg:grid-cols-3 qn-mobile-snap"
       >
         <article
           v-for="plan in activeCategory.plans"
           :key="plan.planId"
-          class="flex flex-col justify-between rounded-[1.5rem] p-6 transition-transform duration-200 hover:-translate-y-0.5 sm:p-7"
+          class="flex flex-col justify-between rounded-[1.35rem] p-5 transition-transform duration-200 hover:-translate-y-0.5 sm:rounded-[1.5rem] sm:p-7"
           :class="plan.recommended
             ? 'qn-bento-card-dark border border-brand/40 text-white'
             : 'qn-bento-card-light border border-border text-ink'"
@@ -422,7 +449,7 @@ const selectFromSpecsModal = () => {
       </div>
 
       <!-- Custom Consultation Callout -->
-      <div class="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-surface/65 p-5 sm:flex-row sm:items-center sm:p-6">
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-surface/65 p-4 sm:mt-10 sm:flex-row sm:items-center sm:p-6">
         <div>
           <p class="text-sm font-bold text-ink">
             Chưa chắc chắn nên chọn gói Hosting nào cho website của bạn?
@@ -433,7 +460,7 @@ const selectFromSpecsModal = () => {
         </div>
         <button
           type="button"
-          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-ink bg-white px-5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white cursor-pointer"
+          class="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full border border-ink bg-white px-5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white sm:w-auto cursor-pointer"
           @click="emit('open-consult', `Cần tư vấn chọn gói ${activeCategory?.label || 'Hosting'} phù hợp với website`)"
         >
           Nhờ kỹ sư tư vấn cấu hình
@@ -445,22 +472,22 @@ const selectFromSpecsModal = () => {
     <dialog
       ref="specsDialogRef"
       id="hosting-specs-dialog"
-      class="consult-dialog"
+      class="consult-dialog qn-sheet-dialog"
       style="inline-size: min(94dvw, 40rem);"
       aria-labelledby="hosting-specs-title"
       @cancel.prevent="closeSpecsModal"
       @click="onSpecsBackdropClick"
     >
-      <div v-if="inspectingPlan" class="p-6 sm:p-7">
-        <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
+      <div v-if="inspectingPlan" class="p-5 sm:p-7">
+        <div class="sticky top-0 z-10 -mx-5 -mt-5 flex items-start justify-between gap-4 border-b border-border bg-canvas px-5 pt-5 pb-4 sm:static sm:m-0 sm:bg-transparent sm:p-0 sm:pb-4">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-brand-deep">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep sm:text-xs">
               {{ inspectingPlan.category.label }}
             </p>
-            <h3 id="hosting-specs-title" class="mt-1 text-xl font-extrabold text-ink">
+            <h3 id="hosting-specs-title" class="mt-1 text-lg font-extrabold text-ink sm:text-xl">
               Thông số kỹ thuật gói {{ inspectingPlan.plan.name }}
             </h3>
-            <p class="mt-1 tabular-nums text-sm font-semibold text-ink-muted">
+            <p class="mt-1 tabular-nums text-xs font-semibold text-ink-muted sm:text-sm">
               {{ inspectingPlan.plan.formattedMonthly }}/tháng · Đăng ký tối thiểu {{ inspectingPlan.plan.minReg }} tháng
             </p>
           </div>
@@ -474,11 +501,11 @@ const selectFromSpecsModal = () => {
           </button>
         </div>
 
-        <dl class="mt-5 max-h-[52dvh] divide-y divide-border overflow-y-auto rounded-xl border border-border bg-surface/35 text-sm">
+        <dl class="mt-4 max-h-[50dvh] divide-y divide-border overflow-y-auto rounded-xl border border-border bg-surface/35 text-xs sm:mt-5 sm:max-h-[52dvh] sm:text-sm">
           <div
             v-for="spec in inspectingPlan.plan.specs"
             :key="spec.key"
-            class="flex items-center justify-between gap-4 px-4 py-2.5"
+            class="flex items-center justify-between gap-4 px-3.5 py-2.5 sm:px-4"
           >
             <dt class="text-ink-muted">{{ spec.key }}</dt>
             <dd class="text-right font-semibold text-ink">{{ spec.value }}</dd>
@@ -495,17 +522,17 @@ const selectFromSpecsModal = () => {
           </ul>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <div class="mt-5 flex flex-col-reverse gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
           <button
             type="button"
-            class="inline-flex min-h-10 items-center justify-center rounded-full border border-border bg-white px-5 text-sm font-semibold text-ink transition-colors hover:bg-surface cursor-pointer"
+            class="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border bg-white px-5 text-sm font-semibold text-ink transition-colors hover:bg-surface sm:min-h-10 sm:w-auto cursor-pointer"
             @click="closeSpecsModal"
           >
             Đóng
           </button>
           <button
             type="button"
-            class="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-brand-deep px-6 text-sm font-bold text-white transition-colors hover:bg-brand-hover cursor-pointer"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-deep px-6 text-sm font-bold text-white transition-colors hover:bg-brand-hover sm:min-h-10 sm:w-auto cursor-pointer"
             @click="selectFromSpecsModal"
           >
             <span>Đăng ký gói {{ inspectingPlan.plan.name }}</span>

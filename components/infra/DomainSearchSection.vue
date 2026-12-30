@@ -144,7 +144,7 @@ defineExpose({
 </script>
 
 <template>
-  <section id="tra-cuu-ten-mien" class="qn-page-hero border-b border-border pt-8 pb-14 sm:pt-12 sm:pb-16">
+  <section id="tra-cuu-ten-mien" class="qn-page-hero border-b border-border pt-6 pb-10 sm:pt-12 sm:pb-16">
     <div class="qn-atmosphere" aria-hidden="true">
       <div class="qn-glow qn-glow-a"></div>
       <div class="qn-glow qn-glow-b"></div>
@@ -154,8 +154,8 @@ defineExpose({
 
     <div class="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb -->
-      <nav aria-label="Breadcrumb" class="mb-6">
-        <ol class="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+      <nav aria-label="Breadcrumb" class="mb-4 sm:mb-6">
+        <ol class="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted sm:gap-2">
           <li>
             <NuxtLink to="/" class="hover:text-brand-deep transition-colors">Trang chủ</NuxtLink>
           </li>
@@ -169,29 +169,29 @@ defineExpose({
       </nav>
 
       <!-- Header Copy -->
-      <div class="mx-auto max-w-4xl text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+      <div class="mx-auto max-w-4xl text-left sm:text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-deep sm:text-xs">
           {{ badgeText }}
         </p>
-        <h1 class="mt-3 text-[clamp(2rem,3.8vw,3.25rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink">
+        <h1 class="mt-2.5 text-[1.7rem] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink sm:mt-3 sm:text-[clamp(2.15rem,3.8vw,3.25rem)] sm:leading-[1.12]">
           <span>{{ titlePrefix }}</span>{{ ' ' }}<span class="text-brand-deep">{{ titleHighlight }}</span>
         </h1>
-        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:mx-auto sm:mt-4 sm:text-[1.0625rem]">
           {{ subtitle }}
         </p>
       </div>
 
       <!-- Domain Search Box -->
-      <div class="mx-auto mt-8 max-w-4xl">
+      <div class="mx-auto mt-6 max-w-4xl sm:mt-8">
         <form
           id="domain-search-form"
-          class="rounded-[1.35rem] border border-border bg-white/95 p-2 shadow-[0_18px_46px_-22px_rgba(20,32,48,0.18)] backdrop-blur-md transition-shadow focus-within:border-brand/60 focus-within:shadow-[0_22px_54px_-20px_rgba(90,185,135,0.28)]"
+          class="rounded-2xl border border-border bg-white/95 p-2 shadow-[0_18px_46px_-22px_rgba(20,32,48,0.18)] backdrop-blur-md transition-shadow focus-within:border-brand/60 focus-within:shadow-[0_22px_54px_-20px_rgba(90,185,135,0.28)] sm:rounded-[1.35rem]"
           @submit.prevent="handleSearch()"
         >
           <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div class="relative flex flex-1 items-center">
+            <div class="relative flex flex-1 items-center border-b border-border/70 pb-1.5 sm:border-b-0 sm:pb-0">
               <Search
-                class="pointer-events-none absolute left-4 h-5 w-5 text-ink-muted"
+                class="pointer-events-none absolute left-3.5 h-5 w-5 text-ink-muted sm:left-4"
                 aria-hidden="true"
               />
               <label for="domain-search-input" class="sr-only">Nhập tên miền hoặc tên thương hiệu</label>
@@ -200,18 +200,20 @@ defineExpose({
                 ref="inputRef"
                 v-model="query"
                 type="text"
+                inputmode="url"
+                enterkeyhint="search"
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"
-                placeholder="Nhập tên miền cần tìm, ví dụ: thuonghieu.vn hoặc tencongty..."
-                class="h-12 w-full rounded-xl bg-transparent pl-12 pr-10 text-base font-medium text-ink placeholder:text-ink-muted/65 focus:outline-none"
+                placeholder="Nhập tên miền, vd: thuonghieu.vn..."
+                class="h-12 w-full rounded-xl bg-transparent pl-11 pr-10 text-base font-medium text-ink placeholder:text-ink-muted/65 focus:outline-none sm:pl-12"
                 @input="searchError = ''"
               >
               <button
                 v-if="query"
                 type="button"
                 aria-label="Xóa từ khóa tìm kiếm"
-                class="absolute right-2.5 flex h-7 w-7 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface hover:text-ink cursor-pointer"
+                class="absolute right-1.5 flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface hover:text-ink cursor-pointer sm:right-2.5 sm:h-7 sm:w-7"
                 @click="clearSearch"
               >
                 <X class="h-4 w-4" />
@@ -224,7 +226,7 @@ defineExpose({
                 v-if="!hasExplicitTld"
                 id="domain-tld-select"
                 v-model="selectedTld"
-                class="h-12 rounded-xl border border-border bg-surface px-3.5 text-sm font-bold text-ink transition-colors hover:border-brand/50 cursor-pointer"
+                class="h-12 shrink-0 rounded-xl border border-border bg-surface px-3 text-base font-bold text-ink transition-colors hover:border-brand/50 cursor-pointer sm:px-3.5 sm:text-sm"
               >
                 <option v-for="tld in tldDropdownOptions" :key="tld" :value="tld">
                   {{ tld }}
@@ -235,7 +237,7 @@ defineExpose({
                 id="domain-search-submit"
                 type="submit"
                 :disabled="isSearching"
-                class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-deep px-6 text-sm font-bold text-white transition-all hover:bg-brand-hover disabled:opacity-65 sm:flex-none cursor-pointer"
+                class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-deep px-5 text-sm font-bold text-white transition-all hover:bg-brand-hover active:scale-[0.99] disabled:opacity-65 sm:flex-none sm:px-6 cursor-pointer"
               >
                 <Loader2 v-if="isSearching" class="h-4 w-4 animate-spin" aria-hidden="true" />
                 <Search v-else class="h-4 w-4" aria-hidden="true" />
@@ -249,18 +251,18 @@ defineExpose({
         <p
           v-if="searchError"
           role="alert"
-          class="mt-3 text-center text-sm font-medium text-red-600"
+          class="mt-3 text-left text-sm font-medium text-red-600 sm:text-center"
         >
           {{ searchError }}
         </p>
 
-        <!-- Quick TLD Price Strip -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <!-- Quick TLD Price Strip (1-row horizontal swipe on mobile, centered wrap on desktop) -->
+        <div class="mt-3.5 -mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto px-4 py-0.5 qn-no-scrollbar sm:mx-0 sm:mt-4 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
           <button
             v-for="item in quickTlds"
             :key="item.tld"
             type="button"
-            class="group inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs transition-all cursor-pointer"
+            class="group inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-all cursor-pointer sm:gap-2 sm:px-3.5"
             :class="selectedTld === item.tld
               ? 'border-brand-deep bg-brand-soft text-ink shadow-xs'
               : 'border-border bg-white/85 text-ink hover:border-brand/60 hover:bg-brand-soft/50'"
@@ -276,20 +278,20 @@ defineExpose({
         </div>
 
         <!-- Compact Trust Strip -->
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-muted">
+        <div class="mt-4 flex flex-wrap items-center justify-start gap-x-4 gap-y-2 text-xs text-ink-muted sm:mt-6 sm:justify-center sm:gap-x-6">
           <span class="inline-flex items-center gap-1.5">
-            <ShieldCheck class="h-4 w-4 text-brand-deep" aria-hidden="true" />
-            Tra cứu trạng thái tên miền thời gian thực
+            <ShieldCheck class="h-4 w-4 shrink-0 text-brand-deep" aria-hidden="true" />
+            Tra cứu thời gian thực
           </span>
           <span class="inline-flex items-center gap-1.5">
-            <Globe class="h-4 w-4 text-brand-deep" aria-hidden="true" />
-            Đăng ký chính chủ · Xuất hóa đơn VAT
+            <Globe class="h-4 w-4 shrink-0 text-brand-deep" aria-hidden="true" />
+            Chính chủ · Xuất VAT
           </span>
           <a
             href="#goi-hosting"
             class="inline-flex items-center gap-1 font-semibold text-brand-deep hover:underline"
           >
-            Xem {{ totalHostingPlans }} gói Hosting tốc độ cao
+            Xem {{ totalHostingPlans }} gói Hosting
             <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -298,13 +300,13 @@ defineExpose({
       <!-- Loading Skeleton -->
       <div
         v-if="isSearching"
-        class="mx-auto mt-8 max-w-4xl space-y-3"
+        class="mx-auto mt-6 max-w-4xl space-y-3 sm:mt-8"
         aria-live="polite"
         aria-busy="true"
       >
         <div class="h-24 animate-pulse rounded-2xl border border-border bg-white/90 p-5">
           <div class="h-5 w-48 rounded bg-surface-strong"></div>
-          <div class="mt-3 h-4 w-72 rounded bg-surface"></div>
+          <div class="mt-3 h-4 w-64 max-w-full rounded bg-surface"></div>
         </div>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div
@@ -322,17 +324,17 @@ defineExpose({
       <div
         v-else-if="result"
         id="domain-search-results"
-        class="mx-auto mt-8 max-w-4xl space-y-5"
+        class="mx-auto mt-6 max-w-4xl space-y-4 sm:mt-8 sm:space-y-5"
         aria-live="polite"
       >
         <!-- Primary Domain Result Card -->
         <article
-          class="rounded-[1.35rem] border p-5 sm:p-6 transition-all"
+          class="rounded-2xl border p-4 sm:rounded-[1.35rem] sm:p-6 transition-all"
           :class="result.primary.available
             ? 'border-brand/50 bg-white shadow-[0_16px_40px_-24px_rgba(90,185,135,0.45)]'
             : 'border-border bg-white/95 shadow-xs'"
         >
-          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center sm:gap-5">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span
@@ -349,12 +351,12 @@ defineExpose({
                   <XCircle class="h-3.5 w-3.5" aria-hidden="true" />
                   Đã được đăng ký
                 </span>
-                <span class="text-xs text-ink-muted">
+                <span class="hidden text-xs text-ink-muted sm:inline">
                   Kiểm tra trạng thái thời gian thực
                 </span>
               </div>
 
-              <h2 class="mt-2.5 break-all text-2xl font-extrabold tracking-tight text-ink sm:text-[1.75rem]">
+              <h2 class="mt-2.5 break-all text-xl font-extrabold tracking-tight text-ink sm:text-[1.75rem]">
                 {{ result.primary.domain }}
               </h2>
               <p class="mt-1 text-xs text-ink-muted">
@@ -365,19 +367,19 @@ defineExpose({
               </p>
             </div>
 
-            <div class="flex flex-col items-start gap-3 sm:items-end sm:shrink-0">
-              <div v-if="result.primary.available" class="sm:text-right">
+            <div class="flex flex-col gap-3 border-t border-border/70 pt-3.5 sm:shrink-0 sm:items-end sm:border-t-0 sm:pt-0">
+              <div v-if="result.primary.available" class="flex items-baseline justify-between sm:block sm:text-right">
                 <p class="tabular-nums text-2xl font-extrabold text-ink sm:text-3xl">
                   {{ result.primary.pricing.formatted }}
                 </p>
                 <p class="text-xs text-ink-muted">/ năm đầu tiên</p>
               </div>
 
-              <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                 <button
                   v-if="result.primary.available"
                   type="button"
-                  class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-brand-deep px-6 text-sm font-bold text-white transition-colors hover:bg-brand-hover sm:flex-none cursor-pointer"
+                  class="col-span-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-deep px-6 text-sm font-bold text-white transition-colors hover:bg-brand-hover sm:min-h-11 sm:w-auto cursor-pointer"
                   @click="emit('register-domain', result.primary)"
                 >
                   Đăng ký tên miền này
@@ -386,7 +388,7 @@ defineExpose({
                 <template v-else>
                   <button
                     type="button"
-                    class="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-border bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand-deep hover:text-brand-deep cursor-pointer"
+                    class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-border bg-white px-4 text-xs font-bold text-ink transition-colors hover:border-brand-deep hover:text-brand-deep sm:min-h-10 sm:text-sm cursor-pointer"
                     @click="emit('inspect-whois', result.primary.domain)"
                   >
                     <Info class="h-4 w-4" aria-hidden="true" />
@@ -394,7 +396,7 @@ defineExpose({
                   </button>
                   <button
                     type="button"
-                    class="inline-flex min-h-10 items-center justify-center rounded-full bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep cursor-pointer"
+                    class="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-xs font-bold text-white transition-colors hover:bg-brand-deep sm:min-h-10 sm:text-sm cursor-pointer"
                     @click="emit('open-consult', `Cần tư vấn tên miền thay thế cho ${result.primary.domain}`)"
                   >
                     Tư vấn tên khác
@@ -406,18 +408,18 @@ defineExpose({
         </article>
 
         <!-- Alternative Extensions List -->
-        <div class="rounded-[1.35rem] border border-border bg-white/95 p-5 sm:p-6">
-          <div class="flex flex-col justify-between gap-3 border-b border-border pb-4 sm:flex-row sm:items-center">
+        <div class="rounded-2xl border border-border bg-white/95 p-4 sm:rounded-[1.35rem] sm:p-6">
+          <div class="flex flex-col justify-between gap-3 border-b border-border pb-3.5 sm:flex-row sm:items-center sm:pb-4">
             <div>
-              <h3 class="text-base font-bold text-ink">
-                Gợi ý đuôi mở rộng khác cho <span class="text-brand-deep">{{ result.baseLabel }}</span>
+              <h3 class="text-sm font-bold text-ink sm:text-base">
+                Gợi ý đuôi mở rộng cho <span class="text-brand-deep">{{ result.baseLabel }}</span>
               </h3>
               <p class="mt-0.5 text-xs text-ink-muted">
                 Tìm thấy <strong class="tabular-nums text-ink">{{ availableCount }}</strong> tên miền khả dụng trong số {{ result.alternatives.length + 1 }} đuôi phổ biến.
               </p>
             </div>
 
-            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Lọc kết quả tên miền">
+            <div class="flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 qn-no-scrollbar sm:flex-wrap sm:overflow-visible" role="group" aria-label="Lọc kết quả tên miền">
               <button
                 v-for="tab in [
                   { key: 'all', label: 'Tất cả' },
@@ -427,7 +429,7 @@ defineExpose({
                 ]"
                 :key="tab.key"
                 type="button"
-                class="rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer"
+                class="min-h-8 shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer"
                 :class="resultFilter === tab.key
                   ? 'bg-ink text-white'
                   : 'bg-surface text-ink-muted hover:text-ink'"
@@ -438,11 +440,11 @@ defineExpose({
             </div>
           </div>
 
-          <div v-if="filteredAlternatives.length" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div v-if="filteredAlternatives.length" class="mt-3.5 grid grid-cols-1 gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3">
             <div
               v-for="item in filteredAlternatives"
               :key="item.domain"
-              class="flex items-center justify-between gap-3 rounded-xl border p-3.5 transition-colors"
+              class="flex items-center justify-between gap-3 rounded-xl border p-3 transition-colors sm:p-3.5"
               :class="item.available
                 ? 'border-border bg-canvas hover:border-brand/50'
                 : 'border-border/70 bg-surface/55'"
@@ -456,7 +458,7 @@ defineExpose({
                   />
                   <p class="truncate text-sm font-bold text-ink">{{ item.domain }}</p>
                 </div>
-                <p class="mt-1 text-xs text-ink-muted">
+                <p class="mt-0.5 text-xs text-ink-muted sm:mt-1">
                   <template v-if="item.available">
                     <span class="tabular-nums font-bold text-ink">{{ item.pricing.formatted }}</span>
                     <span>/năm đầu</span>
@@ -471,7 +473,7 @@ defineExpose({
                 <button
                   v-if="item.available"
                   type="button"
-                  class="inline-flex min-h-9 items-center justify-center rounded-full bg-brand-soft px-3.5 text-xs font-bold text-brand-hover transition-colors hover:bg-brand-deep hover:text-white cursor-pointer"
+                  class="inline-flex min-h-10 items-center justify-center rounded-full bg-brand-soft px-4 text-xs font-bold text-brand-hover transition-colors hover:bg-brand-deep hover:text-white sm:min-h-9 sm:px-3.5 cursor-pointer"
                   @click="emit('register-domain', item)"
                 >
                   Đăng ký
@@ -479,7 +481,7 @@ defineExpose({
                 <button
                   v-else
                   type="button"
-                  class="inline-flex min-h-9 items-center justify-center rounded-full border border-border bg-white px-3 text-xs font-semibold text-ink-muted transition-colors hover:border-ink hover:text-ink cursor-pointer"
+                  class="inline-flex min-h-10 items-center justify-center rounded-full border border-border bg-white px-3.5 text-xs font-semibold text-ink-muted transition-colors hover:border-ink hover:text-ink sm:min-h-9 sm:px-3 cursor-pointer"
                   @click="emit('inspect-whois', item.domain)"
                 >
                   WHOIS

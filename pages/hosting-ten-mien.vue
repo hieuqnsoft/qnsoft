@@ -231,38 +231,38 @@ useFaqSchema(() => faqs.value)
     />
 
     <!-- 4. QNSOFT Value Proposition & Deliverables -->
-    <section class="qn-bento-section py-16 sm:py-20" aria-labelledby="infra-highlights-heading">
+    <section class="qn-bento-section py-12 sm:py-20" aria-labelledby="infra-highlights-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           <div class="lg:col-span-7">
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-deep sm:text-xs">
               Lợi thế khi đăng ký tại QNSOFT
             </p>
             <h2
               id="infra-highlights-heading"
-              class="mt-2 text-[clamp(1.65rem,2.5vw,2.25rem)] font-bold tracking-[-0.025em] text-ink"
+              class="mt-2 text-[clamp(1.5rem,2.5vw,2.25rem)] font-bold tracking-[-0.025em] text-ink"
             >
               Không chỉ bán hạ tầng — đội ngũ kỹ sư đồng hành vận hành website.
             </h2>
 
-            <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:mt-7 sm:grid-cols-2 qn-mobile-snap">
               <article
                 v-for="(item, idx) in highlights"
                 :key="idx"
-                class="qn-bento-card-light rounded-2xl border border-border p-6"
+                class="qn-bento-card-light rounded-2xl border border-border p-5 sm:p-6"
               >
-                <h3 class="text-lg font-bold text-ink" v-html="toInlineHtml(item.title)" />
+                <h3 class="text-base font-bold text-ink sm:text-lg" v-html="toInlineHtml(item.title)" />
                 <p class="mt-2 text-sm leading-relaxed text-ink-muted" v-html="toInlineHtml(item.description)" />
               </article>
             </div>
           </div>
 
-          <div class="qn-glass-card rounded-[1.5rem] border border-border p-6 sm:p-7 lg:col-span-5">
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+          <div class="qn-glass-card rounded-2xl border border-border p-5 sm:rounded-[1.5rem] sm:p-7 lg:col-span-5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-deep sm:text-xs">
               Cam kết bàn giao
             </p>
-            <h3 class="mt-2 text-xl font-bold text-ink">Hỗ trợ trọn gói đi kèm mọi đơn hàng</h3>
-            <ul class="mt-5 space-y-3.5 border-t border-border pt-5">
+            <h3 class="mt-2 text-lg font-bold text-ink sm:text-xl">Hỗ trợ trọn gói đi kèm mọi đơn hàng</h3>
+            <ul class="mt-4 space-y-3 border-t border-border pt-4 sm:mt-5 sm:space-y-3.5 sm:pt-5">
               <li
                 v-for="(feat, fIdx) in deliverables"
                 :key="fIdx"
@@ -272,10 +272,10 @@ useFaqSchema(() => faqs.value)
                 <span v-html="toInlineHtml(feat)" />
               </li>
             </ul>
-            <div class="mt-6 flex flex-col gap-2.5 border-t border-border pt-5">
+            <div class="mt-5 flex flex-col gap-2.5 border-t border-border pt-4 sm:mt-6 sm:pt-5">
               <button
                 type="button"
-                class="flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep cursor-pointer"
+                class="flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep sm:min-h-11 cursor-pointer"
                 @click="handleOpenConsult('Cần tư vấn đăng ký Tên miền & Hosting')"
               >
                 Tư vấn miễn phí · Hotline {{ hotline }}
@@ -285,22 +285,22 @@ useFaqSchema(() => faqs.value)
         </div>
 
         <!-- Optional WordPress Editor Content -->
-        <div v-if="wpExtraContent" class="mt-12 rounded-[1.5rem] border border-border bg-canvas p-6 sm:p-10">
+        <div v-if="wpExtraContent" class="mt-10 rounded-2xl border border-border bg-canvas p-5 sm:mt-12 sm:rounded-[1.5rem] sm:p-10">
           <div class="wp-content" v-html="wpExtraContent" />
         </div>
       </div>
     </section>
 
     <!-- 5. FAQ Accordion -->
-    <section v-if="faqs.length" class="qn-editorial-bg border-t border-border py-14 sm:py-16" aria-labelledby="infra-faq-heading">
+    <section v-if="faqs.length" class="qn-editorial-bg border-t border-border py-12 pb-16 sm:py-16" aria-labelledby="infra-faq-heading">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-deep sm:text-xs">
           Giải đáp câu hỏi
         </p>
-        <h2 id="infra-faq-heading" class="mt-2 text-[clamp(1.5rem,2.4vw,2rem)] font-bold text-ink">
+        <h2 id="infra-faq-heading" class="mt-2 text-[clamp(1.4rem,2.4vw,2rem)] font-bold text-ink">
           Câu hỏi thường gặp về Tên miền &amp; Hosting
         </h2>
-        <div class="mt-7 grid grid-cols-1 gap-3.5 lg:grid-cols-2 lg:items-start">
+        <div class="mt-5 grid grid-cols-1 gap-3 sm:mt-7 sm:gap-3.5 lg:grid-cols-2 lg:items-start">
           <details
             v-for="(faq, idx) in faqs"
             :key="idx"
