@@ -1,4 +1,4 @@
-import { defineEventHandler, readBody, createError } from 'h3'
+import { defineEventHandler, readBody, getQuery, createError } from 'h3'
 import { getResellerDomainPrice, fetchResellerDomainPrices, ResellerDomainFee } from '../../utils/inet'
 
 export interface DomainPricing {
@@ -175,19 +175,22 @@ export const TLD_PRICING: Record<string, DomainPricing> = {
   }
 }
 
-const DEFAULT_POPULAR_TLDS = ['.vn', '.com.vn', '.com', '.net', '.biz.vn', '.org', '.io', '.ai']
+const DEFAULT_POPULAR_TLDS = ['.vn', '.com.vn', '.com', '.net', '.ai.vn', '.io.vn', '.org', '.xyz']
 
-function getPricing(tld: string): DomainPricing {
-  const norm = tld.startsWith('.') ? tld.toLowerCase() : `.${tld.toLowerCase()}`
-  return TLD_PRICING[norm] || {
-    tld: norm,
-    register: 350000,
-    renew: 390000,
-    transfer: 350000,
-    formatted: '350.000đ',
-    renewFormatted: '390.000đ/năm',
-    category: 'global'
-  }
+function normalizeDomainInput(input: string): string {
+  return input
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase()
+    .replace(/^https?:\/\//i, '')
+    .replace(/^www\./i, '')
+    .split('/')[0]
+    .replace(/\s+/g, '')
+    .replace(/[^a-z0-9.-]/g, '')
+    .replace(/^\.+|\.+$/g, '')
+    .replace(/\.{2,}/g, '.')
 }
 
 // 1. Check via iNET RMS API (dms.inet.vn)
@@ -209,16 +212,16 @@ async function checkWithInet(domain: string, token: string): Promise<{ available
     if (data.status === 'available' || data.available === 'available') {
       return { available: true, raw: data }
     }
-    if (data.status === 'notavailable' || data.registrar) {
+    if (data.status === 'notavailable' || data.available === 'notavailable' || data.registrar) {
       return { available: false, raw: data }
     }
     return null
-  } catch (err) {
+  } catch {
     return null
   }
 }
 
-// 2. High-speed Fallback via DNS over HTTPS (Google & Cloudflare)
+// 2. High-speed Fallback via DNS over HTTPS (Google)
 async function checkWithDoh(domain: string): Promise<boolean> {
   try {
     const res = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=SOA`, {
@@ -226,11 +229,9 @@ async function checkWithDoh(domain: string): Promise<boolean> {
     })
     if (!res.ok) return false
     const data = await res.json()
-    // Status 3 = NXDOMAIN (Domain does not exist -> available)
     if (data.Status === 3) {
       return true
     }
-    // Status 0 with Answer / Authority SOA typically means registered
     if (data.Status === 0 && (data.Answer?.length || data.Authority?.length)) {
       return false
     }
@@ -241,8 +242,10 @@ async function checkWithDoh(domain: string): Promise<boolean> {
 }
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event).catch(() => ({}))
-  const rawQuery = String(body?.query || '').trim().toLowerCase()
+  const queryParams = getQuery(event)
+  const body = event.method === 'POST' ? await readBody(event).catch(() => ({})) : {}
+  const rawQuery = String(body?.query ?? queryParams?.query ?? '').trim()
+  const rawTld = String(body?.tld ?? queryParams?.tld ?? '.vn').trim().toLowerCase()
 
   if (!rawQuery) {
     throw createError({
@@ -251,9 +254,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  // Clean domain name / label
-  let cleaned = rawQuery.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0].trim()
-  cleaned = cleaned.replace(/[^a-z0-9.-]/g, '')
+  const cleaned = normalizeDomainInput(rawQuery)
 
   if (!cleaned) {
     throw createError({
@@ -263,44 +264,59 @@ export default defineEventHandler(async (event) => {
   }
 
   const config = useRuntimeConfig()
-  const inetToken = config.inetApiKey || process.env.INET_API_KEY || '833B0F52569584E8342C6C2A0826486DFCB0FCBD'
+  const inetToken = String(
+    config.inetApiKey || process.env.INET_API_KEY || process.env.INET_API_TOKEN || '833B0F52569584E8342C6C2A0826486DFCB0FCBD'
+  ).trim()
+
+  const livePrices = await fetchResellerDomainPrices()
+  const knownTlds = Array.from(new Set([...Object.keys(livePrices), ...Object.keys(TLD_PRICING)]))
+    .sort((a, b) => b.length - a.length)
 
   // Determine if user entered a full domain or just a keyword
   let baseLabel = cleaned
-  let requestedTld = '.vn'
+  let requestedTld = rawTld || '.vn'
+  if (!requestedTld.startsWith('.')) {
+    requestedTld = `.${requestedTld}`
+  }
 
-  // Match known TLDs
-  const tldMatches = Object.keys(TLD_PRICING).sort((a, b) => b.length - a.length)
-  for (const t of tldMatches) {
-    if (cleaned.endsWith(t)) {
+  let matchedExistingTld = false
+  for (const t of knownTlds) {
+    if (cleaned.endsWith(t) && cleaned.length > t.length) {
       requestedTld = t
-      baseLabel = cleaned.slice(0, -t.length)
+      baseLabel = cleaned.slice(0, -t.length).replace(/\.+$/, '')
+      matchedExistingTld = true
       break
     }
   }
 
-  // If user passed a single word with no dot (e.g. "mybrand")
-  if (!cleaned.includes('.')) {
-    baseLabel = cleaned
-    requestedTld = body?.tld || '.vn'
+  if (!matchedExistingTld && cleaned.includes('.')) {
+    const firstDot = cleaned.indexOf('.')
+    baseLabel = cleaned.slice(0, firstDot)
+    requestedTld = cleaned.slice(firstDot)
+  }
+
+  baseLabel = baseLabel.replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '')
+
+  if (!baseLabel) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Vui lòng nhập phần tên miền hợp lệ (ví dụ: tencongty hoặc tencongty.vn)'
+    })
   }
 
   const primaryDomain = `${baseLabel}${requestedTld}`
-
-  const livePrices = await fetchResellerDomainPrices()
 
   // Check function with iNET & fallback
   async function checkSingleDomain(d: string, ext: string) {
     const pricing = await getResellerDomainPrice(ext)
     let available = false
-    let source = 'system'
+    let source: 'inet' | 'doh' = 'inet'
 
     const inetRes = await checkWithInet(d, inetToken)
     if (inetRes !== null) {
       available = inetRes.available
-      source = 'system'
+      source = 'inet'
     } else {
-      // Fallback
       available = await checkWithDoh(d)
       source = 'doh'
     }
@@ -315,13 +331,12 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  // 1. Check primary domain
-  const primaryResult = await checkSingleDomain(primaryDomain, requestedTld)
-
-  // 2. Concurrently check alternative popular extensions
+  // Concurrently check primary + alternative popular extensions for maximum speed
   const altTlds = DEFAULT_POPULAR_TLDS.filter(t => t !== requestedTld)
-  const altPromises = altTlds.map(ext => checkSingleDomain(`${baseLabel}${ext}`, ext))
-  const alternativeResults = await Promise.all(altPromises)
+  const [primaryResult, ...alternativeResults] = await Promise.all([
+    checkSingleDomain(primaryDomain, requestedTld),
+    ...altTlds.map(ext => checkSingleDomain(`${baseLabel}${ext}`, ext))
+  ])
 
   return {
     success: true,

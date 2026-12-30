@@ -1,51 +1,331 @@
 <script setup lang="ts">
-import ServiceDetailPage, { type ServiceDefaults } from '~/components/ServiceDetailPage.vue'
+import { ref, computed } from 'vue'
+import { useWpApi } from '~/composables/useWpApi'
+import { useYoastSeo } from '~/composables/useYoastSeo'
+import { useConfigStore } from '~/stores/config'
+import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
+import type {
+  QuickTldItem,
+  DomainCatalogItem,
+  DomainCheckItem,
+  HostingPricingResponse,
+  HostingCategoryItem,
+  HostingPlanItem,
+  OrderSelectionPayload,
+} from '~/types/inet'
 
-const defaults: ServiceDefaults = {
-  slug: 'hosting-ten-mien',
-  orderNum: '06',
-  breadcrumbLabel: 'Hosting & Tên miền',
-  badge: 'Hạ tầng tốc độ cao · QNSOFT',
-  titlePrefix: 'Hosting NVMe tốc độ cao &',
-  titleHighlight: 'Đăng ký Tên miền chính chủ.',
-  subtitle:
-    'Hạ tầng lưu trữ NVMe tối ưu tốc độ phản hồi máy chủ, tích hợp SSL miễn phí và hỗ trợ kỹ thuật cấu hình DNS, Email doanh nghiệp trọn gói.',
-  startingPrice: 'Tên miền từ 46.000đ/năm',
-  deliveryTime: 'Kích hoạt nhanh trong 15 phút',
-  ctaLabel: 'Tư vấn Hosting & Tên miền',
-  seoTitle: 'Hosting NVMe tốc độ cao & Đăng ký Tên miền | QNSOFT',
-  seoDescription:
-    'Hạ tầng Hosting NVMe tốc độ cao, tặng SSL miễn phí, hỗ trợ cấu hình DNS và Email doanh nghiệp trọn gói từ đội ngũ kỹ thuật QNSOFT. Hotline 0902 599 444.',
-  seoImage: '/assets/projects/ga-phu-quy.png',
-  highlights: [
-    {
-      title: 'Ổ cứng NVMe & LiteSpeed',
-      description: 'Tốc độ đọc ghi vượt trội giúp rút ngắn thời gian phản hồi máy chủ (TTFB) và tăng điểm PageSpeed.',
-    },
-    {
-      title: 'Đăng ký tên miền chính chủ',
-      description: 'Hỗ trợ đầy đủ thủ tục đăng ký tên miền .vn, .com.vn, .com đứng tên doanh nghiệp, xuất VAT.',
-    },
-    {
-      title: 'SSL miễn phí & Backup ngày',
-      description: 'Tự động gia hạn chứng chỉ HTTPS bảo mật và sao lưu dữ liệu hằng ngày an toàn.',
-    },
-    {
-      title: 'Cấu hình Email doanh nghiệp',
-      description: 'Thiết lập chuẩn SPF, DKIM, DMARC giúp email @tenmien.vn vào thẳng hộp thư chính (Inbox).',
-    },
-  ],
-  deliverables: [
-    'Tư vấn chọn tên miền đẹp chuẩn thương hiệu & đăng ký chính chủ',
-    'Cung cấp gói Hosting SSD NVMe tối ưu riêng cho Website / WordPress / Nuxt',
-    'Cài đặt chứng chỉ bảo mật SSL (HTTPS) và cấu hình Cloudflare DNS',
-    'Chuyển dữ liệu website từ nhà cung cấp cũ miễn phí, không gián đoạn',
-    'Hỗ trợ thiết lập Email doanh nghiệp theo tên miền riêng',
-    'Theo dõi hạn gia hạn & hỗ trợ kỹ thuật máy chủ 24/7',
-  ],
+const api = useWpApi()
+const store = useConfigStore()
+const pageRoot = ref<HTMLElement | null>(null)
+const domainSearchRef = ref<{ focusWithTld: (tld: string) => void } | null>(null)
+useQnsoftInteractions(pageRoot)
+
+const [
+  { data: domainPricingData },
+  { data: hostingPricingData },
+  { data: wpPage },
+] = await Promise.all([
+  useAsyncData('inet-domain-pricing', () =>
+    $fetch<{
+      success: boolean
+      quickTlds: QuickTldItem[]
+      catalog: DomainCatalogItem[]
+    }>('/api/domain/pricing')
+  ),
+  useAsyncData('inet-hosting-pricing', () =>
+    $fetch<HostingPricingResponse>('/api/hosting/pricing')
+  ),
+  useAsyncData('service-page-hosting-ten-mien', () =>
+    api.getSingle('hosting-ten-mien', 'page').catch(() => null)
+  ),
+])
+
+const scf = computed<Record<string, any>>(() => (wpPage.value?.scf as any) || {})
+const hotline = computed(() => store.config?.contact?.hotline || '0902 599 444')
+
+const quickTlds = computed<QuickTldItem[]>(() => domainPricingData.value?.quickTlds || [])
+const domainCatalog = computed<DomainCatalogItem[]>(() => domainPricingData.value?.catalog || [])
+const hostingCategories = computed<HostingCategoryItem[]>(() => hostingPricingData.value?.categories || [])
+const totalHostingPlans = computed<number>(() => hostingPricingData.value?.totalPlans || 0)
+const hostingSource = computed<'inet' | 'fallback'>(() => hostingPricingData.value?.source || 'fallback')
+
+// Hero copy (preserves WP SCF overrides while defaulting to domain & hosting search focus)
+const badgeText = computed(() => scf.value.badge_text || 'Đại lý chính thức iNET · Hạ tầng NVMe')
+const titlePrefix = computed(() => scf.value.title_prefix || 'Tra cứu Tên miền chính chủ &')
+const titleHighlight = computed(() => scf.value.title_highlight || 'Hosting NVMe tốc độ cao.')
+const subtitle = computed(
+  () =>
+    scf.value.solution ||
+    'Kiểm tra tên miền trực tiếp qua API iNET theo thời gian thực và lựa chọn các gói Cloud Hosting, WordPress, AMD NVMe với bảng giá đại lý minh bạch, tặng SSL và hỗ trợ kỹ thuật 24/7.'
+)
+
+const defaultHighlights = [
+  {
+    title: 'Ổ cứng NVMe & LiteSpeed Web Server',
+    description: 'Tốc độ đọc ghi vượt trội giúp rút ngắn thời gian phản hồi máy chủ (TTFB) và tối ưu điểm Core Web Vitals.',
+  },
+  {
+    title: 'Đăng ký tên miền chính chủ iNET',
+    description: 'Hỗ trợ trọn gói hồ sơ đăng ký tên miền .vn, .com.vn, .com đứng tên cá nhân hoặc doanh nghiệp, xuất hóa đơn VAT đầy đủ.',
+  },
+  {
+    title: 'Miễn phí ZeroSSL & Backup hàng ngày',
+    description: 'Tự động gia hạn chứng chỉ HTTPS bảo mật và sao lưu dữ liệu hằng ngày giúp website luôn an toàn trước mọi sự cố.',
+  },
+  {
+    title: 'Kỹ sư QNSOFT hỗ trợ cài đặt 24/7',
+    description: 'Miễn phí chuyển dữ liệu từ nhà cung cấp cũ, cấu hình DNS Cloudflare và tối ưu tốc độ website ngay sau khi kích hoạt.',
+  },
+]
+
+const highlights = computed(() => {
+  if (Array.isArray(scf.value.commitments_list) && scf.value.commitments_list.length > 0) {
+    return scf.value.commitments_list.map((c: any) => ({
+      title: c.title || '',
+      description: c.description || '',
+    }))
+  }
+  return defaultHighlights
+})
+
+const defaultDeliverables = [
+  'Kiểm tra & đăng ký tên miền chính chủ qua hệ thống đại lý iNET',
+  'Kích hoạt gói Hosting NVMe / WordPress / AMD trong 15 phút',
+  'Cài đặt chứng chỉ bảo mật SSL (HTTPS) và cấu hình Cloudflare DNS miễn phí',
+  'Chuyển toàn bộ dữ liệu website từ máy chủ cũ không gián đoạn hoạt động',
+  'Tặng bộ công cụ bản quyền (Rank Math SEO Pro, MyThemeShop) theo từng gói',
+  'Cảnh báo gia hạn trước hạn & hỗ trợ kỹ thuật trực tiếp qua Hotline/Zalo 24/7',
+]
+
+const deliverables = computed(() => {
+  if (Array.isArray(scf.value.features_list) && scf.value.features_list.length > 0) {
+    return scf.value.features_list
+      .map((f: any) => (typeof f === 'string' ? f : f?.feature_text || ''))
+      .filter(Boolean)
+  }
+  return defaultDeliverables
+})
+
+const defaultFaqs = [
+  {
+    question: 'Giá tên miền và Hosting trên trang có phải giá chính thức đang bán không?',
+    answer: 'Có. Toàn bộ trạng thái tên miền, phí đăng ký/gia hạn và danh sách gói Hosting đều được kết nối và đồng bộ trực tiếp qua API đại lý chính thức của iNET (DMS), đảm bảo minh bạch và ưu đãi hơn giá bán lẻ niêm yết.',
+  },
+  {
+    question: 'Đăng ký tên miền qua QNSOFT có đứng tên chính chủ doanh nghiệp không?',
+    answer: 'Hoàn toàn chính chủ 100%. Sau khi xác nhận hồ sơ (CCCD đối với cá nhân hoặc MST đối với doanh nghiệp), tên miền được đăng ký trực tiếp đứng tên bạn trên hệ thống VNNIC / ICANN và xuất hóa đơn VAT điện tử hợp lệ.',
+  },
+  {
+    question: 'Tôi đang dùng Hosting ở nhà cung cấp khác có được hỗ trợ chuyển dữ liệu không?',
+    answer: 'Có. Kỹ sư QNSOFT hỗ trợ sao lưu và chuyển toàn bộ mã nguồn, cơ sở dữ liệu cũng như trỏ DNS sang gói Hosting mới hoàn toàn miễn phí, đảm bảo website không bị gián đoạn truy cập.',
+  },
+  {
+    question: 'Sau khi thanh toán bao lâu thì tên miền và Hosting được kích hoạt?',
+    answer: 'Ngay khi nhận được chuyển khoản theo mã VietQR đơn hàng, hệ thống và kỹ sư QNSOFT sẽ kích hoạt tên miền, khởi tạo gói Hosting, cài đặt SSL và bàn giao thông tin quản trị trong vòng 15 phút.',
+  },
+]
+
+const faqs = computed(() => {
+  if (Array.isArray(scf.value.service_faqs) && scf.value.service_faqs.length > 0) {
+    return scf.value.service_faqs.filter((f: any) => f.question && f.answer)
+  }
+  return defaultFaqs
+})
+
+const wpExtraContent = computed(() => {
+  const html = optimizeWpHtml(extractRawHtml(wpPage.value?.content))
+  return toPlainText(html).length > 0 ? html : ''
+})
+
+// Modal states
+const whoisTargetDomain = ref<string | null>(null)
+const orderSelection = ref<OrderSelectionPayload | null>(null)
+
+const handleRegisterDomain = (item: DomainCheckItem) => {
+  orderSelection.value = {
+    kind: 'domain',
+    domain: item,
+  }
 }
+
+const handleRegisterHosting = (payload: {
+  category: HostingCategoryItem
+  plan: HostingPlanItem
+  defaultMonths: number
+}) => {
+  orderSelection.value = {
+    kind: 'hosting',
+    hosting: payload,
+  }
+}
+
+const handleInspectWhois = (domain: string) => {
+  whoisTargetDomain.value = domain
+}
+
+const handleCheckTldFromCatalog = (tld: string) => {
+  domainSearchRef.value?.focusWithTld(tld)
+}
+
+const handleOpenConsult = (note?: string) => {
+  store.openLeadModal('hosting-ten-mien', note || '')
+}
+
+// SEO & Structured Data
+useYoastSeo(
+  () => wpPage.value?.yoast_head_json,
+  () => ({
+    title: 'Tra cứu Tên miền & Bảng giá Hosting NVMe Đại lý iNET | QNSOFT',
+    description:
+      'Tra cứu tên miền trực tiếp qua API iNET theo thời gian thực. Bảng giá các gói Cloud Hosting NVMe, WordPress Hosting, AMD Hosting đại lý đang bán kèm SSL miễn phí & hỗ trợ 24/7.',
+    image: '/assets/projects/ga-phu-quy.png',
+  })
+)
+
+useBreadcrumbSchema([
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Dịch vụ', path: '/dich-vu' },
+  { name: 'Hosting & Tên miền', path: '/hosting-ten-mien' },
+])
+
+useServiceSchema({
+  name: 'Dịch vụ Tên miền & Hosting NVMe Đại lý iNET',
+  description:
+    'Tra cứu và đăng ký tên miền chính chủ qua API iNET; cung cấp Cloud Hosting NVMe, WordPress Hosting, AMD Hosting và Turbo Hosting tốc độ cao.',
+})
+
+useFaqSchema(() => faqs.value)
 </script>
 
 <template>
-  <ServiceDetailPage :defaults="defaults" />
+  <div ref="pageRoot">
+    <!-- 1. Hero + Live iNET Domain Search -->
+    <InfraDomainSearchSection
+      ref="domainSearchRef"
+      :quick-tlds="quickTlds"
+      :badge-text="badgeText"
+      :title-prefix="titlePrefix"
+      :title-highlight="titleHighlight"
+      :subtitle="subtitle"
+      :total-hosting-plans="totalHostingPlans"
+      :hotline="hotline"
+      @register-domain="handleRegisterDomain"
+      @inspect-whois="handleInspectWhois"
+      @open-consult="handleOpenConsult"
+    />
+
+    <!-- 2. Reseller Hosting Packages synced from iNET -->
+    <InfraHostingPackagesSection
+      :categories="hostingCategories"
+      :total-plans="totalHostingPlans"
+      :source="hostingSource"
+      @register-hosting="handleRegisterHosting"
+      @open-consult="handleOpenConsult"
+    />
+
+    <!-- 3. Full Reseller Domain Pricing Catalog synced from iNET -->
+    <InfraDomainPricingCatalog
+      v-if="domainCatalog.length"
+      :catalog="domainCatalog"
+      @check-tld="handleCheckTldFromCatalog"
+    />
+
+    <!-- 4. QNSOFT Value Proposition & Deliverables -->
+    <section class="qn-bento-section py-16 sm:py-20" aria-labelledby="infra-highlights-heading">
+      <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-7">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+              Lợi thế khi đăng ký tại QNSOFT
+            </p>
+            <h2
+              id="infra-highlights-heading"
+              class="mt-2 text-[clamp(1.65rem,2.5vw,2.25rem)] font-bold tracking-[-0.025em] text-ink"
+            >
+              Không chỉ bán hạ tầng — đội ngũ kỹ sư đồng hành vận hành website.
+            </h2>
+
+            <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <article
+                v-for="(item, idx) in highlights"
+                :key="idx"
+                class="qn-bento-card-light rounded-2xl border border-border p-6"
+              >
+                <h3 class="text-lg font-bold text-ink" v-html="toInlineHtml(item.title)" />
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted" v-html="toInlineHtml(item.description)" />
+              </article>
+            </div>
+          </div>
+
+          <div class="qn-glass-card rounded-[1.5rem] border border-border p-6 sm:p-7 lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+              Cam kết bàn giao
+            </p>
+            <h3 class="mt-2 text-xl font-bold text-ink">Hỗ trợ trọn gói đi kèm mọi đơn hàng</h3>
+            <ul class="mt-5 space-y-3.5 border-t border-border pt-5">
+              <li
+                v-for="(feat, fIdx) in deliverables"
+                :key="fIdx"
+                class="flex items-start gap-3 text-sm text-ink"
+              >
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-deep" aria-hidden="true"></span>
+                <span v-html="toInlineHtml(feat)" />
+              </li>
+            </ul>
+            <div class="mt-6 flex flex-col gap-2.5 border-t border-border pt-5">
+              <button
+                type="button"
+                class="flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep cursor-pointer"
+                @click="handleOpenConsult('Cần tư vấn đăng ký Tên miền & Hosting iNET')"
+              >
+                Tư vấn miễn phí · Hotline {{ hotline }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional WordPress Editor Content -->
+        <div v-if="wpExtraContent" class="mt-12 rounded-[1.5rem] border border-border bg-canvas p-6 sm:p-10">
+          <div class="wp-content" v-html="wpExtraContent" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ Accordion -->
+    <section v-if="faqs.length" class="qn-editorial-bg border-t border-border py-14 sm:py-16" aria-labelledby="infra-faq-heading">
+      <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">
+          Giải đáp câu hỏi
+        </p>
+        <h2 id="infra-faq-heading" class="mt-2 text-[clamp(1.5rem,2.4vw,2rem)] font-bold text-ink">
+          Câu hỏi thường gặp về Tên miền &amp; Hosting iNET
+        </h2>
+        <div class="mt-7 grid grid-cols-1 gap-3.5 lg:grid-cols-2 lg:items-start">
+          <details
+            v-for="(faq, idx) in faqs"
+            :key="idx"
+            class="faq-item"
+            :open="idx === 0"
+          >
+            <summary>
+              <span v-html="toInlineHtml(faq.question)" />
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer" v-html="toInlineHtml(faq.answer)" />
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals -->
+    <InfraDomainWhoisModal
+      :domain="whoisTargetDomain"
+      @close="whoisTargetDomain = null"
+    />
+
+    <InfraOrderModal
+      :selection="orderSelection"
+      @close="orderSelection = null"
+    />
+  </div>
 </template>

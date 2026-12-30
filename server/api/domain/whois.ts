@@ -1,4 +1,4 @@
-import { defineEventHandler, readBody, createError } from 'h3'
+import { defineEventHandler, readBody, getQuery, createError } from 'h3'
 
 export interface WhoisResult {
   domain: string
@@ -119,8 +119,9 @@ function parseVcardAddressCountry(vcards: any[]): string | null {
 }
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event).catch(() => ({}))
-  let domain = String(body?.domain || '').trim().toLowerCase()
+  const queryParams = getQuery(event)
+  const body = event.method === 'POST' ? await readBody(event).catch(() => ({})) : {}
+  let domain = String(body?.domain ?? queryParams?.domain ?? '').trim().toLowerCase()
 
   // Clean protocol and trailing slashes if present
   domain = domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '').trim()
