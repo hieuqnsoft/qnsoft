@@ -106,7 +106,7 @@ function getInetToken(): string {
   } catch {
     // Fallback when called outside request context
   }
-  return (process.env.INET_API_KEY || process.env.INET_API_TOKEN || '833B0F52569584E8342C6C2A0826486DFCB0FCBD').trim()
+  return (process.env.INET_API_KEY || process.env.INET_API_TOKEN || '').trim()
 }
 
 const DMS_BASE = 'https://dms.inet.vn/api/rms/v1'

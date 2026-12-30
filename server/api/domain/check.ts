@@ -265,7 +265,7 @@ export default defineEventHandler(async (event) => {
 
   const config = useRuntimeConfig()
   const inetToken = String(
-    config.inetApiKey || process.env.INET_API_KEY || process.env.INET_API_TOKEN || '833B0F52569584E8342C6C2A0826486DFCB0FCBD'
+    config.inetApiKey || process.env.INET_API_KEY || process.env.INET_API_TOKEN || ''
   ).trim()
 
   const livePrices = await fetchResellerDomainPrices()

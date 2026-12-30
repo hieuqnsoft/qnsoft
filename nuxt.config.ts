@@ -80,7 +80,7 @@ export default defineNuxtConfig({
     }
   },
   runtimeConfig: {
-    inetApiKey: process.env.INET_API_KEY || '833B0F52569584E8342C6C2A0826486DFCB0FCBD',
+    inetApiKey: process.env.INET_API_KEY || process.env.INET_API_TOKEN || '',
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE || 'https://cms.qnsoft.vn',
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://qnsoft.vn'
