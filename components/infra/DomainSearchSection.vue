@@ -13,12 +13,14 @@ import {
 } from 'lucide-vue-next'
 import type {
   QuickTldItem,
+  DomainPricingFee,
   DomainCheckItem,
   DomainCheckResponse,
 } from '~/types/inet'
 
 const props = defineProps<{
   quickTlds: QuickTldItem[]
+  pricingMap?: Record<string, DomainPricingFee>
   badgeText: string
   titlePrefix: string
   titleHighlight: string
@@ -32,6 +34,8 @@ const emit = defineEmits<{
   (e: 'inspect-whois', domain: string): void
   (e: 'open-consult', note?: string): void
 }>()
+
+const { checkDomain } = useDomainHostingClient()
 
 const query = ref('')
 const selectedTld = ref('.vn')
@@ -85,16 +89,11 @@ const handleSearch = async (overrideQuery?: string, overrideTld?: string) => {
   resultFilter.value = 'all'
 
   try {
-    const data = await $fetch<DomainCheckResponse>('/api/domain/check', {
-      method: 'GET',
-      query: {
-        query: activeQuery,
-        tld: selectedTld.value,
-      },
-    })
+    const data = await checkDomain(activeQuery, selectedTld.value, props.pricingMap || {})
     result.value = data
   } catch (err: any) {
     searchError.value =
+      err?.message ||
       err?.data?.statusMessage ||
       err?.statusMessage ||
       'Không thể kiểm tra tên miền lúc này. Vui lòng thử lại sau giây lát.'

@@ -7,6 +7,7 @@ import { useQnsoftInteractions } from '~/composables/useQnsoftInteractions'
 import type {
   QuickTldItem,
   DomainCatalogItem,
+  DomainPricingFee,
   DomainCheckItem,
   HostingPricingResponse,
   HostingCategoryItem,
@@ -30,6 +31,7 @@ const [
       success: boolean
       quickTlds: QuickTldItem[]
       catalog: DomainCatalogItem[]
+      pricingMap: Record<string, DomainPricingFee>
     }>('/api/domain/pricing')
   ),
   useAsyncData('qnsoft-hosting-pricing', () =>
@@ -45,6 +47,7 @@ const hotline = computed(() => store.config?.contact?.hotline || '0902 599 444')
 
 const quickTlds = computed<QuickTldItem[]>(() => domainPricingData.value?.quickTlds || [])
 const domainCatalog = computed<DomainCatalogItem[]>(() => domainPricingData.value?.catalog || [])
+const domainPricingMap = computed<Record<string, DomainPricingFee>>(() => domainPricingData.value?.pricingMap || {})
 const hostingCategories = computed<HostingCategoryItem[]>(() => hostingPricingData.value?.categories || [])
 const totalHostingPlans = computed<number>(() => hostingPricingData.value?.totalPlans || 0)
 const hostingSource = computed<'live' | 'fallback'>(() => hostingPricingData.value?.source || 'fallback')
@@ -203,6 +206,7 @@ useFaqSchema(() => faqs.value)
     <InfraDomainSearchSection
       ref="domainSearchRef"
       :quick-tlds="quickTlds"
+      :pricing-map="domainPricingMap"
       :badge-text="badgeText"
       :title-prefix="titlePrefix"
       :title-highlight="titleHighlight"

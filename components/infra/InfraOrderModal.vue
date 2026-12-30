@@ -131,6 +131,8 @@ const copyText = async (key: string, value: string) => {
   }
 }
 
+const { registerDomainOrder, registerHostingOrder } = useDomainHostingClient()
+
 const handleSubmit = async () => {
   if (!props.selection) return
   if (!customerName.value.trim() || !phone.value.trim() || !email.value.trim()) {
@@ -143,40 +145,32 @@ const handleSubmit = async () => {
 
   try {
     if (props.selection.kind === 'domain' && props.selection.domain) {
-      const res = await $fetch('/api/domain/register', {
-        method: 'POST',
-        body: {
-          domain: props.selection.domain.domain,
-          duration: domainYears.value,
-          registrantType: registrantType.value,
-          customerName: customerName.value.trim(),
-          phone: phone.value.trim(),
-          email: email.value.trim(),
-          idNumber: idNumber.value.trim(),
-          address: address.value.trim(),
-          dnsOption: 'default',
-        },
+      orderResult.value = await registerDomainOrder({
+        domainItem: props.selection.domain,
+        duration: domainYears.value,
+        registrantType: registrantType.value,
+        customerName: customerName.value.trim(),
+        phone: phone.value.trim(),
+        email: email.value.trim(),
+        idNumber: idNumber.value.trim(),
+        address: address.value.trim(),
       })
-      orderResult.value = res
     } else if (props.selection.kind === 'hosting' && props.selection.hosting) {
-      const res = await $fetch('/api/hosting/register', {
-        method: 'POST',
-        body: {
-          planId: props.selection.hosting.plan.planId,
-          planType: props.selection.hosting.plan.type,
-          durationMonths: hostingMonths.value,
-          domain: linkedDomain.value.trim(),
-          customerName: customerName.value.trim(),
-          phone: phone.value.trim(),
-          email: email.value.trim(),
-          companyName: companyName.value.trim(),
-          note: note.value.trim(),
-        },
+      orderResult.value = await registerHostingOrder({
+        category: props.selection.hosting.category,
+        plan: props.selection.hosting.plan,
+        durationMonths: hostingMonths.value,
+        domain: linkedDomain.value.trim(),
+        customerName: customerName.value.trim(),
+        phone: phone.value.trim(),
+        email: email.value.trim(),
+        companyName: companyName.value.trim(),
+        note: note.value.trim(),
       })
-      orderResult.value = res
     }
   } catch (err: any) {
     errorMessage.value =
+      err?.message ||
       err?.data?.statusMessage ||
       err?.statusMessage ||
       'Có lỗi xảy ra khi gửi đơn đăng ký. Vui lòng thử lại hoặc gọi Hotline 0902 599 444.'

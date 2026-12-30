@@ -11,6 +11,8 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
+const { lookupWhois } = useDomainHostingClient()
+
 const dialogRef = ref<HTMLDialogElement | null>(null)
 const isLoading = ref(false)
 const errorMessage = ref('')
@@ -22,14 +24,10 @@ const fetchWhois = async (targetDomain: string) => {
   whoisData.value = null
 
   try {
-    const res = await $fetch<{ success: boolean; whois: DomainWhoisData }>('/api/domain/whois', {
-      method: 'GET',
-      query: { domain: targetDomain },
-    })
-    whoisData.value = res.whois
+    whoisData.value = await lookupWhois(targetDomain)
   } catch (err: any) {
     errorMessage.value =
-      err?.data?.statusMessage || 'Không thể tra cứu thông tin WHOIS cho tên miền này lúc này.'
+      err?.message || err?.data?.statusMessage || 'Không thể tra cứu thông tin WHOIS cho tên miền này lúc này.'
   } finally {
     isLoading.value = false
   }
